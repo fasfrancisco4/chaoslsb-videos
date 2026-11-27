@@ -5,3 +5,5 @@ Una línea por vídeo: fecha hora · formato · objetos/variante · título · e
 - 2026-11-27 · prensa hidráulica · puzzle cube, egg, diamond · producido, no subido
 - 2026-11-27 · 128 péndulos dobles caos · producido, no subido
 - 2026-11-27 · prensa hidráulica · watermelon, piñata, mystery box · subido a mano por Francisco · publicado (https://youtube.com/shorts/iQB5B0aYkhk)
+- 2026-11-28 00:22 · anillos giratorios + bola que escapa (nuevo formato, kit/rings) · 12 anillos con hueco, seed 67 · atardecer coral→ámbar→magenta→azul sobre ciruela · "12 spinning rings vs one tiny ball — can it break free? 🔓" · pendiente (YouTube rate-limited x2)
+- 2026-11-28 00:15 · reintento subida pendulums_128 · rate-limited x2 · sigue pendiente
