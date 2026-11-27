@@ -1,0 +1,129 @@
+import numpy as np, cairo, subprocess, sys, json, time
+from engine import *
+from scenes import VIDEOS
+VID=int(sys.argv[1]); preview="preview" in sys.argv
+RT=8.0; RF=int(RT*FPS)
+MAXT={"WATERMELON":6.8,"PIÑATA":2.4,"MYSTERY BOX":11.5,"RUBIK'S CUBE":9.7,"EGG":0.9,"DIAMOND":99.9}
+SND={"WATERMELON":"wet","PIÑATA":"paper","MYSTERY BOX":"paper","RUBIK'S CUBE":"plastic","EGG":"egg","DIAMOND":"diamond"}
+def plate_y(t,top,depth=40):
+    y0=top-70; ymin=FLOOR-depth
+    if t<0.3: return y0
+    if t<5.0: return y0+(ymin-y0)*((t-0.3)/4.7)**1.1
+    if t<5.6: return ymin
+    if t<7.2: return ymin+(y0-260-ymin)*((t-5.6)/1.6)**1.5
+    return y0-260
+def text(c,s,y,size,rgba,bold=True,mono=False):
+    c.select_font_face("DejaVu Sans Mono" if mono else "Inter",0,cairo.FONT_WEIGHT_BOLD if bold else 0); c.set_font_size(size)
+    e=c.text_extents(s)
+    if e.width>W-80: size*= (W-80)/e.width; c.set_font_size(size); e=c.text_extents(s)
+    c.move_to(W/2-e.width/2-e.x_bearing,y); c.set_source_rgba(*rgba); c.show_text(s)
+surf=cairo.ImageSurface(cairo.FORMAT_RGB24,W,H); c=cairo.Context(surf)
+bg=cairo.LinearGradient(0,0,0,H); bg.add_color_stop_rgb(0,0.10,0.11,0.13); bg.add_color_stop_rgb(1,0.03,0.03,0.04)
+def steel(x0,x1,dk=1.0):
+    g=cairo.LinearGradient(x0,0,x1,0)
+    for s,v in ((0,.35),(.25,.75),(.5,.55),(.8,.85),(1,.3)): g.add_color_stop_rgb(s,v*dk,v*dk,v*dk*1.05)
+    return g
+rng=np.random.default_rng(0)
+def draw(b,st,py,t,ri):
+    c.set_source(bg); c.paint()
+    c.set_source(steel(90,990,0.8)); c.rectangle(90,FLOOR,900,200); c.fill()
+    c.set_source_rgba(1,1,1,0.25); c.rectangle(90,FLOOR,900,3); c.fill()
+    P=b.p
+    hide=not st["revealed"] and st["hid"] is not None
+    for i in np.nonzero(b.free)[0]:
+        if hide: c.set_source_rgba(*st["hid"][i]); c.arc(P[i,0],P[i,1],b.sp*0.78,0,6.29)
+        else: c.set_source_rgba(*b.col[i]); c.arc(P[i,0],P[i,1],b.dr[i],0,6.29)
+        c.fill()
+    alive=b.alive[b.tri_e].all(1) if len(b.tri) else np.zeros(0,bool)
+    for k in np.nonzero(alive)[0]:
+        a,bb,cc=b.tri[k]; col=st["hid"][a] if hide else b.col[a]
+        c.move_to(*P[a]); c.line_to(*P[bb]); c.line_to(*P[cc]); c.close_path()
+        c.set_source_rgba(*col); c.fill_preserve(); c.set_line_width(0.9); c.stroke()
+    used=np.zeros(b.n,bool)
+    if len(b.tri): used[b.tri[alive].ravel()]=True
+    for i in np.nonzero(~used&~b.free)[0]:
+        c.set_source_rgba(*b.col[i]); c.arc(P[i,0],P[i,1],b.sp*0.42,0,6.29); c.fill()
+    if st["name"]=="MYSTERY BOX" and not st["revealed"]:
+        sh=b.grp==0; m=P[sh].mean(0); a=alive.mean()**6
+        c.select_font_face("Inter",0,1); c.set_font_size(230); e=c.text_extents("?")
+        c.move_to(m[0]-e.width/2-e.x_bearing,m[1]+e.height/2); c.set_source_rgba(0.25,0.15,0.07,0.85*a); c.show_text("?")
+    sx=st["shake"]*rng.uniform(-1,1)
+    c.set_source(steel(470+sx,610+sx)); c.rectangle(470+sx,0,140,py-130); c.fill()
+    c.set_source(steel(150+sx,930+sx)); c.rectangle(150+sx,py-130,780,130); c.fill()
+    c.save(); c.rectangle(150+sx,py-130,780,30); c.clip()
+    for x in range(100,960,60):
+        c.set_source_rgb(0.95,0.75,0.05); x+=sx; c.move_to(x,py-130); c.line_to(x+30,py-130); c.line_to(x,py-100); c.line_to(x-30,py-100); c.close_path(); c.fill()
+    c.restore()
+    if st["crack"]>0:
+        c.set_source_rgba(0.05,0.05,0.05,0.9); c.set_line_width(4)
+        for path in st["crackpaths"]:
+            n=max(2,int(len(path)*min(1,st["crack"]))); c.move_to(path[0][0]+sx,py-130+path[0][1])
+            for x,y in path[1:n]: c.line_to(x+sx,py-130+y)
+            c.stroke()
+    c.set_source_rgba(0,0,0,0.55); c.rectangle(0,0,W,330); c.fill()
+    text(c,"HYDRAULIC PRESS vs",160,52,(1,1,1,0.75),False)
+    text(c,st["label"],268,100,(1,1,1,min(1,t/0.3)))
+    if st["cy"] is None and t>0.15:
+        q="WHAT'S INSIDE?" if st["name"]=="MYSTERY BOX" else "WILL IT SURVIVE?"
+        text(c,q,1775,52,(1,0.85,0.2,0.6+0.4*np.sin(t*8)))
+    if st["msg"]: text(c,st["msg"][0],1775,60,st["msg"][1])
+    red=st["name"]=="DIAMOND" and st["tons"]>=99.8
+    tl="MAX TONS" if red else f"{st['tons']:5.1f} TONS"
+    text(c,tl,1858,60,(1,0.2,0.2,0.6+0.4*np.sin(t*14)) if red else (1,1,1,0.9),True,True)
+    for k in range(3):
+        c.set_source_rgba(1,1,1,0.9 if k==ri else 0.25); c.arc(W/2-40+k*40,1898,8,0,6.29); c.fill()
+    if t>RT-0.4: c.set_source_rgba(0,0,0,(t-(RT-0.4))/0.4); c.paint()
+    if t<0.25 and ri>0: c.set_source_rgba(0,0,0,1-t/0.25); c.paint()
+
+events=[]
+if not preview:
+    ff=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","bgr0","-s",f"{W}x{H}","-r",str(FPS),"-i","-",
+      "-c:v","libx264","-preset","veryfast","-crf","18","-pix_fmt","yuv420p",f"v{VID}_tmp.mp4"],stdin=subprocess.PIPE)
+rounds=[int(a) for a in sys.argv[3:]] if preview else range(3)
+for ri in rounds:
+    out=VIDEOS[VID][ri](); P,col,grp,groups,bonds,sp,iters,name=out[:8]; hid=np.array(out[8]) if len(out)>8 else None
+    b=Body(P,col,grp,groups,bonds,sp,iters)
+    for _ in range(40 if name!='DIAMOND' else 0): b.step(-1e9)
+    b.reset_rest(); top=b.p[:,1].min()
+    nballs=int((b.grp==1).sum()) if name=='MYSTERY BOX' else 0
+    st=dict(hid=hid,name=name,label=name,revealed=hid is None,cy=None,tons=0.0,msg=None,shake=0,crack=0,crackpaths=[],ct=None,stall=0)
+    if name=="DIAMOND":
+        r2=np.random.default_rng(4)
+        for sx in (380,620,520):
+            x,y=sx,130; path=[(x,y)]
+            for _ in range(9): x+=r2.uniform(-45,45); y-=r2.uniform(8,18); path.append((x,y))
+            st["crackpaths"].append(path)
+    tb=0; t0=time.time()
+    for f in range(RF):
+        t=f/FPS; broke=0; b.hits=0
+        for s in range(SUB):
+            ts=t+s/(FPS*SUB); py=plate_y(ts,top)
+            if name=="DIAMOND" and st["cy"] is not None and ts<5.6: py=min(py,st["cy"]+5)
+            if name!="DIAMOND": broke+=b.step(py)
+        contact=int((b.p[:,1]<py+3).sum())
+        if contact and st["cy"] is None: st["cy"]=py; st["ct"]=t
+        if st["cy"] is not None and py-st["cy"]>{"MYSTERY BOX":70,"PIÑATA":35}.get(name,0): b.allow=True
+        tb+=broke
+        if st["cy"] is not None and t<5.6:
+            if name=="DIAMOND": st["tons"]=min(99.9,(t-st["ct"])*38)
+            else: st["tons"]=MAXT[name]*max(0,(py-st["cy"])/max(1,FLOOR-40-st["cy"]))**2
+        if not st["revealed"] and tb>(40 if name!="EGG" else 6):
+            st["revealed"]=True
+        if name=="MYSTERY BOX" and st["revealed"] and st["label"]==name:
+            st["label"]=f"{nballs:,} BOUNCY BALLS"
+            m=b.grp==1; ctr=b.p[m].mean(0); d=b.p[m]-ctr; d/=np.linalg.norm(d,axis=1,keepdims=True)+1e-9
+            b.alive[(b.grp[b.ij[:,0]]==1)|(b.grp[b.ij[:,1]]==1)]=False
+            sp_=np.random.default_rng(1).uniform(1.5,4.5,m.sum())[:,None]; kick=d*sp_; kick[:,1]-=np.abs(kick[:,1])*0.6+2
+            b.prev[m]=b.p[m]-kick
+        if name=="DIAMOND" and st["ct"] is not None:
+            dt=t-st["ct"]; st["shake"]=4 if 0.6<dt and t<5.6 else 0
+            st["stall"]=1 if t<5.6 else 0
+            if dt>2.6: st["crack"]=min(1,(dt-2.6)/0.5)
+            if dt>1.2: st["msg"]=("IT WON'T BREAK!",(0.4,1,1,1))
+        events.append(dict(r=ri,snd=SND[name],broke=broke,contact=contact,mov=abs(plate_y(t+1/FPS,top)-plate_y(t,top)),hits=b.hits,stall=st["stall"],crack=st["crack"]))
+        draw(b,st,py,t,ri)
+        if preview and f in (20,60,110,160,215): surf.write_to_png(f"p{VID}_{ri}_{f}.png")
+        if not preview: surf.flush(); ff.stdin.write(bytes(surf.get_data()))
+    print(name,"done",round(time.time()-t0,1),"contact",st["ct"],flush=True)
+if not preview:
+    ff.stdin.close(); print("ffmpeg",ff.wait()); json.dump(events,open(f"events{VID}.json","w"))
