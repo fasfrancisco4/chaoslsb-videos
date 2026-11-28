@@ -7,9 +7,9 @@ except ImportError: THEMES={}
 VID=int(sys.argv[1]); preview="preview" in sys.argv
 RT=8.0; RF=int(RT*FPS)
 TH=THEMES.get(VID,{})
-BURST={"MYSTERY BOX":70,"TREASURE CHEST":60}
-MAXT={"LAYER CAKE":3.2,"LIGHT BULB":1.6,"TREASURE CHEST":12.4,"WATERMELON":6.8,"PIÑATA":2.4,"MYSTERY BOX":11.5,"RUBIK'S CUBE":9.7,"EGG":0.9,"DIAMOND":99.9}
-SND={"LAYER CAKE":"wet","LIGHT BULB":"glass","TREASURE CHEST":"wood","WATERMELON":"wet","PIÑATA":"paper","MYSTERY BOX":"paper","RUBIK'S CUBE":"plastic","EGG":"egg","DIAMOND":"diamond"}
+BURST={"MYSTERY BOX":70,"TREASURE CHEST":60,"JAR OF MARBLES":20}
+MAXT={"GIANT DONUT":2.1,"WATER BALLOON":0.7,"JAR OF MARBLES":5.3,"LAYER CAKE":3.2,"LIGHT BULB":1.6,"TREASURE CHEST":12.4,"WATERMELON":6.8,"PIÑATA":2.4,"MYSTERY BOX":11.5,"RUBIK'S CUBE":9.7,"EGG":0.9,"DIAMOND":99.9}
+SND={"GIANT DONUT":"wet","WATER BALLOON":"wet","JAR OF MARBLES":"glass","LAYER CAKE":"wet","LIGHT BULB":"glass","TREASURE CHEST":"wood","WATERMELON":"wet","PIÑATA":"paper","MYSTERY BOX":"paper","RUBIK'S CUBE":"plastic","EGG":"egg","DIAMOND":"diamond"}
 def plate_y(t,top,depth=40):
     y0=top-70; ymin=FLOOR-depth
     if t<0.3: return y0
@@ -41,7 +41,7 @@ def draw(b,st,py,t,ri):
         c.set_source(rg); c.paint()
     hide=not st["revealed"] and st["hid"] is not None
     for i in np.nonzero(b.free)[0]:
-        if hide: c.set_source_rgba(*st["hid"][i]); c.arc(P[i,0],P[i,1],b.sp*0.78,0,6.29)
+        if hide: c.set_source_rgba(*st["hid"][i]); c.arc(P[i,0],P[i,1],b.dr[i]*0.92 if st["name"]=="JAR OF MARBLES" else b.sp*0.78,0,6.29)
         else: c.set_source_rgba(*b.col[i]); c.arc(P[i,0],P[i,1],b.dr[i],0,6.29)
         c.fill()
     alive=b.alive[b.tri_e].all(1) if len(b.tri) else np.zeros(0,bool)
@@ -77,9 +77,9 @@ def draw(b,st,py,t,ri):
             for x,y in path[1:n]: c.line_to(x+sx,py-130+y)
             c.stroke()
     c.set_source_rgba(0,0,0,0.55); c.rectangle(0,0,W,330); c.fill()
-    text(c,TH.get("header","HYDRAULIC PRESS vs"),160,52,(1,1,1,0.75),False)
+    text(c,TH.get("header","HYDRAULIC PRESS vs").format(r=ri+1),160,52,(1,1,1,0.75),False)
     text(c,st["label"],268,100,(1,1,1,min(1,t/0.3)))
-    if st["cy"] is None and t>0.15:
+    if (st["cy"] is None or (not st["msg"] and t<4.6)) and t>0.15:
         q=TH.get("q",{}).get(st["name"]) or ("WHAT'S INSIDE?" if st["name"]=="MYSTERY BOX" else "WILL IT SURVIVE?")
         text(c,q,1775,52,(*TH.get("qcol",(1,0.85,0.2)),0.6+0.4*np.sin(t*8)))
     if st["msg"]: text(c,st["msg"][0],1775,60,st["msg"][1])
@@ -99,9 +99,9 @@ rounds=[int(a) for a in sys.argv[3:]] if preview else range(3)
 for ri in rounds:
     out=VIDEOS[VID][ri](); P,col,grp,groups,bonds,sp,iters,name=out[:8]; hid=np.array(out[8]) if len(out)>8 else None
     b=Body(P,col,grp,groups,bonds,sp,iters)
-    for _ in range(40 if name not in('DIAMOND','LIGHT BULB') else 0): b.step(-1e9)
+    for _ in range(40 if name not in('DIAMOND','LIGHT BULB','GIANT DONUT','JAR OF MARBLES') else 0): b.step(-1e9)
     b.reset_rest(); top=b.p[:,1].min()
-    nballs=int((b.grp==1).sum()) if name in BURST else 0
+    nballs=int((b.grp==(2 if name=="JAR OF MARBLES" else 1)).sum()) if name in BURST else 0
     st=dict(glow=1.0 if name=="LIGHT BULB" else 0,hid=hid,name=name,label=name,revealed=hid is None,cy=None,tons=0.0,msg=None,shake=0,crack=0,crackpaths=[],ct=None,stall=0)
     if name=="DIAMOND":
         r2=np.random.default_rng(4)
@@ -127,10 +127,10 @@ for ri in rounds:
         if not st["revealed"] and tb>(40 if name!="EGG" else 6):
             st["revealed"]=True
         if name in BURST and st["revealed"] and st["label"]==name:
-            st["label"]=f"{nballs:,} BOUNCY BALLS" if name=="MYSTERY BOX" else f"{nballs:,} COINS & GEMS"
+            st["label"]={"MYSTERY BOX":f"{nballs:,} BOUNCY BALLS","JAR OF MARBLES":f"{nballs:,} MARBLES!"}.get(name,f"{nballs:,} COINS & GEMS")
             if name in TH.get("msg",{}): st["msg"]=TH["msg"][name][1:]
-            m=b.grp==1; ctr=b.p[m].mean(0); d=b.p[m]-ctr; d/=np.linalg.norm(d,axis=1,keepdims=True)+1e-9
-            b.alive[(b.grp[b.ij[:,0]]==1)|(b.grp[b.ij[:,1]]==1)]=False
+            m=b.grp==(2 if name=="JAR OF MARBLES" else 1); ctr=b.p[m].mean(0); d=b.p[m]-ctr; d/=np.linalg.norm(d,axis=1,keepdims=True)+1e-9
+            gq=2 if name=="JAR OF MARBLES" else 1; b.alive[(b.grp[b.ij[:,0]]==gq)|(b.grp[b.ij[:,1]]==gq)]=False
             sp_=np.random.default_rng(1).uniform(1.5,4.5,m.sum())[:,None]; kick=d*sp_; kick[:,1]-=np.abs(kick[:,1])*0.6+2
             b.prev[m]=b.p[m]-kick
         if name=="DIAMOND" and st["ct"] is not None:
@@ -143,6 +143,9 @@ for ri in rounds:
             if st["glow"]==0 and "msg" in TH: st["msg"]=TH["msg"][name][1:]
         if name=="LAYER CAKE" and "msg" in TH and st["ct"] is not None and t-st["ct"]>TH["msg"][name][0] and t<6.5: st["msg"]=TH["msg"][name][1:]
         if name=="LAYER CAKE" and t>=6.5: st["msg"]=None
+        if name=="GIANT DONUT" and st["ct"] is not None and t-st["ct"]>TH["msg"][name][0] and t<6.8: st["msg"]=TH["msg"][name][1:]
+        if name=="GIANT DONUT" and t>=6.8: st["msg"]=None
+        if name=="WATER BALLOON" and np.ptp(b.p[b.grp==1][:,0])>560 and not st["msg"]: st["msg"]=TH["msg"][name][1:]
         events.append(dict(r=ri,snd=SND[name],broke=broke,contact=contact,mov=abs(plate_y(t+1/FPS,top)-plate_y(t,top)),hits=b.hits,stall=st["stall"],crack=st["crack"]))
         draw(b,st,py,t,ri)
         if preview and f in (20,60,110,160,215): surf.write_to_png(f"p{VID}_{ri}_{f}.png")

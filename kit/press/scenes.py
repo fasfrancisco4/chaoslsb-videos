@@ -165,3 +165,53 @@ THEMES={4:dict(bg=((0.06,0.10,0.19),(0.01,0.02,0.05)),header="100-TON PRESS vs",
   q={"LAYER CAKE":"SQUISH OR SPLAT?","LIGHT BULB":"HOW MANY TONS TO POP IT?","TREASURE CHEST":"WHAT'S IN THE CHEST?"},
   msg={"LAYER CAKE":(2.5,"SPLAT!",(1,0.6,0.75,1)),"LIGHT BULB":(None,"LIGHTS OUT!",(1,0.85,0.4,1)),"TREASURE CHEST":(None,"JACKPOT!",(1,0.85,0.2,1))},
   floor=0.6)}
+
+# ---- video 5: giant donut, water balloon, jar of marbles ----
+def donut():
+    sp=12; R,ri=215,72; cy=FLOOR-R-1
+    P=grid(CX-R,CX+R,cy-R,cy+R,sp); r=np.hypot(P[:,0]-CX,P[:,1]-cy); m=(r<=R)&(r>=ri); P=P[m]; r=r[m]
+    a=np.arctan2(P[:,1]-cy,P[:,0]-CX)
+    wav=R-34+10*np.sin(7*a)+5*np.sin(13*a+1)
+    glaze=(r<wav)&(r>ri+16+4*np.sin(5*a))
+    hv=h01(P); spr=[(1,0.95,0.3,1),(0.3,0.85,1,1),(1,1,1,1),(0.45,1,0.45,1),(0.65,0.4,1,1)]
+    col=[];grp=[]
+    for i in range(len(P)):
+        if glaze[i]:
+            col.append(spr[int(hv[i]*1000)%5] if hv[i]<0.09 else ((1,0.45,0.72,1) if hv[i]>0.2 else (1,0.58,0.8,1))); grp.append(1)
+        else: col.append((0.86,0.58,0.30,1) if hv[i]>0.15 else (0.74,0.46,0.22,1)); grp.append(0)
+    soft=lambda k,pl,b:dict(k=k,plastic=pl,brk=b,brk_in=b)
+    return P,col,grp,[soft(0.9,0.06,0.65),soft(0.8,0.05,0.5)],{(0,1):(0.85,0.45)},sp,12,"GIANT DONUT"
+
+def balloon():
+    sp=12; R=185; cy=FLOOR-R-1
+    G=grid(CX-R,CX+R,cy-R-40,cy+R,sp); x=G[:,0]; y=G[:,1]; r=np.hypot(x-CX,y-cy)
+    knot=(y<cy-R+8)&(y>cy-R-40)&(np.abs(x-CX)<12+0.5*(cy-R+8-y))
+    shell=G[((r<=R)&(r>R-1.6*sp))|knot]; inner=G[r<=R-2.3*sp]
+    col=[(1,0.25,0.4,0.9) if h01(p[None])[0]>0.1 else (1,0.55,0.65,0.9) for p in shell]
+    col+=[(0.25,0.62+0.2*h01(p[None])[0],1,0.85) for p in inner]
+    P=np.vstack([shell,inner]); grp=[0]*len(shell)+[1]*len(inner)
+    groups=[dict(k=0.7,cells=10,brk=0.55,brk_in=0.9),dict(k=0.35,brk=0.06,brk_in=0.06,dots=True,bounce=0.08,r=0.62)]
+    return P,col,grp,groups,{},sp,12,"WATER BALLOON"
+
+def jar():
+    sp=13; w=165; F=FLOOR; top=F-330; lid=top+40
+    G=grid(CX-w,CX+w,top,F,sp); x=G[:,0]; y=G[:,1]
+    rr=40; cxx=np.clip(x,CX-w+rr,CX+w-rr); cyy=np.minimum(y,F-rr); body=(y>=lid)&(np.hypot(x-cxx,y-cyy)<=rr+0.1)
+    lidm=(y<lid)&(np.abs(x-CX)<=w-14)
+    inner_m=(y>=lid+1.7*sp)&(np.abs(x-CX)<=w-1.7*sp)&(y<=F-1.7*sp)
+    glass=G[body&~inner_m]; L=G[lidm]
+    ins=G[(y>=lid+1.9*sp)&(np.abs(x-CX)<=w-1.9*sp)&(y<=F-1.9*sp)&~(body&~inner_m)]
+    col=[(0.78,0.92,1,0.40) if h01(p[None])[0]>0.12 else (1,1,1,0.6) for p in glass]
+    col+=[(0.82,0.84,0.88,1) if int((p[1]-top)//10)%2 else (0.62,0.64,0.7,1) for p in L]
+    rng=np.random.default_rng(21); pal=[(1,0.3,0.3,1),(1,0.8,0.15,1),(0.2,0.8,1,1),(0.35,0.95,0.45,1),(0.75,0.45,1,1),(1,0.55,0.15,1)]
+    col+=[pal[rng.integers(6)] for _ in ins]
+    P=np.vstack([glass,L,ins]); grp=[0]*len(glass)+[1]*len(L)+[2]*len(ins)
+    groups=[dict(k=1.0,cells=24,brk=0.011,brk_in=0.2),dict(k=1.0,plastic=0.03,brk=0.6,brk_in=0.6),dict(k=0.9,brk=0.05,brk_in=0.05,dots=True,bounce=0.6,r=0.62)]
+    hid=list(col)
+    return P,col,grp,groups,{(0,1):(1.0,0.02),(0,2):(1.0,0.02),(1,2):(1.0,0.03)},sp,14,"JAR OF MARBLES",hid
+
+VIDEOS[5]=[donut,balloon,jar]
+THEMES[5]=dict(bg=((0.24,0.10,0.20),(0.05,0.02,0.05)),header="SLOW-MO PRESS · ROUND {r}/3",qcol=(0.75,1,0.35),
+  q={"GIANT DONUT":"BOUNCE BACK OR FLAT?","WATER BALLOON":"HOW MUCH CAN IT STRETCH?","JAR OF MARBLES":"GUESS HOW MANY MARBLES"},
+  msg={"GIANT DONUT":(2.2,"DONUT PANCAKE!",(1,0.6,0.85,1)),"WATER BALLOON":(None,"SPLASH!",(0.4,0.8,1,1)),"JAR OF MARBLES":(None,"MARBLE AVALANCHE!",(0.75,1,0.35,1))},
+  floor=0.65)
