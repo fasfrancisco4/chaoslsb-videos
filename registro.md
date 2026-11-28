@@ -9,3 +9,5 @@ Una línea por vídeo: fecha hora · formato · objetos/variante · título · e
 - 2026-11-28 00:15 · reintento subida pendulums_128 · rate-limited x2 · sigue pendiente
 - 2026-11-28 04:25 · reintento subida pendulums_128 · rate-limited x2 · sigue pendiente
 - 2026-11-28 04:25 · bola que acelera +3% por rebote dibujando cuerdas (nuevo formato, kit/bounce) · 100 rebotes en círculo con gravedad, final con estallido y red brillante · menta→cian→oro→coral sobre azul marino estrellado · "Every bounce makes this ball 3% faster… watch what it draws 🌀" · pendiente (YouTube rate-limited x2)
+- 2026-11-28 08:30 · reintento subida pendulums_128 · rate-limited x2 · sigue pendiente
+- 2026-11-28 08:30 · prensa hidráulica (tema nuevo: «100-TON PRESS vs», fondo azul noche, preguntas cian) · layer cake (se aplasta), light bulb (brilla y estalla en esquirlas, «LIGHTS OUT!»), treasure chest (489 monedas y gemas, «JACKPOT!») · azul noche + dorado · "100-ton press vs cake, light bulb & a treasure chest 💰" · pendiente (YouTube rate-limited x2)
