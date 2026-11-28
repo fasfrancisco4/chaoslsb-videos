@@ -101,3 +101,67 @@ def diamond():
     return P,col,[0]*len(P),[dict(k=1.0)],{},sp,14,"DIAMOND"
 
 VIDEOS={2:[watermelon,pinata,mystery],3:[rubik,egg,diamond]}
+
+# ---- video 4: layer cake, light bulb, treasure chest ----
+def cake():
+    sp=12; w=230; F=FLOOR; top=F-250
+    P=grid(CX-w,CX+w,top,F,sp)
+    r=36; cx_=np.clip(P[:,0],CX-w+r,CX+w-r); cy_=np.maximum(P[:,1],top+r); P=P[np.hypot(P[:,0]-cx_,P[:,1]-cy_)<=r+0.1]
+    y=F-P[:,1]; edge=np.minimum(P[:,0]-(CX-w),CX+w-P[:,0])
+    col=[];grp=[]
+    for i in range(len(P)):
+        if y[i]>222 or edge[i]<1.6*sp: col.append((0.38,0.2,0.11,1) if h01(P[i:i+1])[0]>0.15 else (0.46,0.26,0.15,1)); grp.append(3)
+        elif 70<y[i]<=92: col.append((0.86,0.1,0.28,1)); grp.append(1)
+        elif 92<y[i]<=124: col.append((1,0.97,0.9,1)); grp.append(2)
+        else: col.append((0.95,0.8,0.52,1) if h01(P[i:i+1])[0]>0.1 else (0.85,0.68,0.4,1)); grp.append(0)
+    ch=[]
+    for k in range(5):
+        x0=CX-160+80*k; Q=grid(x0-20,x0+20,top-40,top+2,sp*0.8); Q=Q[np.hypot(Q[:,0]-x0,Q[:,1]-(top-18))<=19]; ch.append(Q)
+    ch=np.vstack(ch); P=np.vstack([P,ch]); col+=[(0.9,0.05,0.12,1)]*len(ch); grp+=[4]*len(ch)
+    soft=lambda k,pl,b:dict(k=k,plastic=pl,brk=b,brk_in=b)
+    groups=[soft(0.35,0.04,0.7),soft(0.2,0.03,0.6),soft(0.2,0.03,0.6),soft(0.45,0.04,0.45),dict(k=1.0,brk=99,brk_in=99)]
+    bonds={(0,1):(0.3,0.5),(1,2):(0.3,0.5),(2,0):(0.3,0.5),(0,3):(0.35,0.4),(1,3):(0.3,0.4),(2,3):(0.3,0.4),(3,4):(0.5,0.3)}
+    return P,col,grp,groups,bonds,sp,12,"LAYER CAKE"
+
+def bulb():
+    sp=11; F=FLOOR; gy=F-345; R=165
+    def neckw(yy): return 95-25*np.clip((yy-(F-215))/85,0,1)
+    G=grid(CX-R,CX+R,gy-R,F,sp); x=G[:,0]; yy=G[:,1]
+    inG=(np.hypot(x-CX,yy-gy)<=R)|((yy>gy)&(yy<=F-130)&(np.abs(x-CX)<=neckw(yy)))
+    hol=(np.hypot(x-CX,yy-gy)<=R-1.7*sp)|((yy>gy)&(yy<=F-130)&(np.abs(x-CX)<=neckw(yy)-1.7*sp))
+    glass=G[inG&~hol&(yy<=F-130)]
+    B=grid(CX-75,CX+75,F-130+sp,F,sp); 
+    col=[(0.78,0.9,1,0.42) if h01(p[None])[0]>0.12 else (1,1,1,0.6) for p in glass]
+    col+=[(0.12,0.12,0.13,1) if p[1]>=F-30 else ((0.78,0.78,0.8,1) if int((p[1]-F)//16)%2 else (0.55,0.55,0.58,1)) for p in B]
+    I=G[hol&(yy<=F-130-sp)]
+    col+=[(0.85,0.93,1,0.16)]*len(I)
+    P=np.vstack([glass,B,I]); grp=[0]*len(glass)+[1]*len(B)+[2]*len(I)
+    groups=[dict(k=1.0,cells=26,brk=0.011,brk_in=0.2),dict(k=1.0,plastic=0.03,brk=0.6,brk_in=0.6),dict(k=1.0,cells=30,brk=0.011,brk_in=0.2)]
+    return P,col,grp,groups,{(0,1):(1.0,0.03),(0,2):(1.0,0.011),(1,2):(1.0,0.03)},sp,14,"LIGHT BULB"
+
+def chest():
+    sp=14; w=220; F=FLOOR; lid=F-225; top=F-330
+    G=grid(CX-w,CX+w,top,F,sp); x=G[:,0]; y=G[:,1]
+    ins=lambda x,y,s:(np.abs(x-CX)<=w-s)&(y<=F-s)&((y>=lid)|(((x-CX)/(w-s))**2+((y-lid)/(lid-top-s))**2<=1))
+    m=ins(x,y,0); G=G[m]; x=G[:,0]; y=G[:,1]; shellm=~ins(x,y,1.7*sp); shell=G[shellm]
+    inner=G[ins(x,y,2.3*sp)]
+    def wood(p):
+        x,y=p
+        if abs(abs(x-CX)-150)<14 or abs(y-lid)<12: return (0.96,0.76,0.2,1)
+        if abs(x-CX)<28 and lid-8<y<lid+52: return (0.08,0.05,0.03,1) if (abs(x-CX)<6 and lid+14<y<lid+38) else (0.85,0.62,0.15,1)
+        return (0.55,0.32,0.15,1) if int((y-F)//28)%2 else (0.45,0.25,0.11,1)
+    col=[wood(p) for p in shell]
+    rng=np.random.default_rng(11)
+    golds=[(1,0.84,0.22,1),(0.95,0.7,0.1,1),(1,0.92,0.5,1)]
+    for _ in inner:
+        col.append(hsv([0.0,0.33,0.6,0.8][rng.integers(4)],0.8,1) if rng.random()<0.05 else golds[rng.integers(3)])
+    P=np.vstack([shell,inner]); grp=[0]*len(shell)+[1]*len(inner)
+    groups=[dict(k=1.0,cells=14,brk=0.05,brk_in=0.4),dict(k=0.9,brk=0.05,brk_in=0.05,dots=True,bounce=0.55,r=0.5)]
+    hid=[wood(p) for p in P]
+    return P,col,grp,groups,{},sp,12,"TREASURE CHEST",hid
+
+VIDEOS[4]=[cake,bulb,chest]
+THEMES={4:dict(bg=((0.06,0.10,0.19),(0.01,0.02,0.05)),header="100-TON PRESS vs",qcol=(0.35,0.95,1),
+  q={"LAYER CAKE":"SQUISH OR SPLAT?","LIGHT BULB":"HOW MANY TONS TO POP IT?","TREASURE CHEST":"WHAT'S IN THE CHEST?"},
+  msg={"LAYER CAKE":(2.5,"SPLAT!",(1,0.6,0.75,1)),"LIGHT BULB":(None,"LIGHTS OUT!",(1,0.85,0.4,1)),"TREASURE CHEST":(None,"JACKPOT!",(1,0.85,0.2,1))},
+  floor=0.6)}
