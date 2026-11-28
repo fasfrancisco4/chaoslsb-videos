@@ -7,3 +7,5 @@ Una línea por vídeo: fecha hora · formato · objetos/variante · título · e
 - 2026-11-27 · prensa hidráulica · watermelon, piñata, mystery box · subido a mano por Francisco · publicado (https://youtube.com/shorts/iQB5B0aYkhk)
 - 2026-11-28 00:22 · anillos giratorios + bola que escapa (nuevo formato, kit/rings) · 12 anillos con hueco, seed 67 · atardecer coral→ámbar→magenta→azul sobre ciruela · "12 spinning rings vs one tiny ball — can it break free? 🔓" · pendiente (YouTube rate-limited x2)
 - 2026-11-28 00:15 · reintento subida pendulums_128 · rate-limited x2 · sigue pendiente
+- 2026-11-28 04:25 · reintento subida pendulums_128 · rate-limited x2 · sigue pendiente
+- 2026-11-28 04:25 · bola que acelera +3% por rebote dibujando cuerdas (nuevo formato, kit/bounce) · 100 rebotes en círculo con gravedad, final con estallido y red brillante · menta→cian→oro→coral sobre azul marino estrellado · "Every bounce makes this ball 3% faster… watch what it draws 🌀" · pendiente (YouTube rate-limited x2)
