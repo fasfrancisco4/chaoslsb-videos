@@ -27,7 +27,7 @@ for ri in range(3):
         out[s:s+len(tt)]+=np.sin(2*np.pi*55*tt)*np.exp(-tt*9)*0.8+lp(rng.standard_normal(len(tt)),900)*np.exp(-tt*30)*1.5
 for f in np.nonzero(brk>0)[0]:
     k=brk[f]; s=f*spf; a=min(1.0,np.sqrt(k)/10); m=snd[f]
-    lo,hi,dec={"wet":(200,1800,40),"paper":(1200,6000,25),"plastic":(1500,7000,70),"egg":(1800,8000,80),"glass":(2500,10000,90),"wood":(250,2200,30)}.get(m,(1000,5000,50))
+    lo,hi,dec={"wet":(200,1800,40),"paper":(1200,6000,25),"plastic":(1500,7000,70),"egg":(1800,8000,80),"glass":(2500,10000,90),"wood":(250,2200,30),"rock":(180,2600,28)}.get(m,(1000,5000,50))
     L=int(0.08*SR); out[s:s+L]+=bp(rng.standard_normal(L),lo,hi)*np.exp(-np.arange(L)/SR*dec)*a*1.1
     if m in("plastic","glass"):
         for _ in range(min(6,1+k//6)):
@@ -37,6 +37,11 @@ for f in np.nonzero(hits>0)[0]:
     for _ in range(min(14,hits[f])):
         fq=rng.uniform(1200,3800); L=int(0.04*SR); tt=np.arange(L)/SR; o=f*spf+rng.integers(0,spf)
         out[o:o+L]+=np.sin(2*np.pi*fq*tt)*np.exp(-tt*90)*0.09
+pops=np.array([e.get("pops",0) for e in ev])
+for f in np.nonzero(pops>0)[0]:
+    for _ in range(min(5,pops[f])):
+        L=int(0.03*SR); tt=np.arange(L)/SR; o=f*spf+rng.integers(0,spf); fq=rng.uniform(700,1500)
+        out[o:o+L]+=np.sin(2*np.pi*fq*(1+8*tt)*tt)*np.exp(-tt*120)*0.12
 dc=np.abs(np.diff(con,prepend=0)).astype(float); wet=np.array([s in("wet","egg") for s in snd]); dc[~wet]=0
 sq=lp(env(np.minimum(1,dc/20)),25,1); out[:n]+=bp(rng.standard_normal(n),150,900)*(1+0.6*np.sin(2*np.pi*13*t))*sq*1.0
 out=out[:n]; out=np.tanh(out*1.3); out/=np.abs(out).max()/0.89

@@ -215,3 +215,59 @@ THEMES[5]=dict(bg=((0.24,0.10,0.20),(0.05,0.02,0.05)),header="SLOW-MO PRESS · R
   q={"GIANT DONUT":"BOUNCE BACK OR FLAT?","WATER BALLOON":"HOW MUCH CAN IT STRETCH?","JAR OF MARBLES":"GUESS HOW MANY MARBLES"},
   msg={"GIANT DONUT":(2.2,"DONUT PANCAKE!",(1,0.6,0.85,1)),"WATER BALLOON":(None,"SPLASH!",(0.4,0.8,1,1)),"JAR OF MARBLES":(None,"MARBLE AVALANCHE!",(0.75,1,0.35,1))},
   floor=0.65)
+
+# ---- video 6: soap bar, ice cube with strawberry, mystery rock (geode) ----
+def soap():
+    sp=12; w,h=210,135; F=FLOOR; cy=F-h-1
+    P=grid(CX-w,CX+w,cy-h,cy+h,sp)
+    r=70; cx_=np.clip(P[:,0],CX-w+r,CX+w-r); cy_=np.clip(P[:,1],cy-h+r,cy+h-r); P=P[np.hypot(P[:,0]-cx_,P[:,1]-cy_)<=r+0.1]
+    x=P[:,0]-CX; y=P[:,1]-cy
+    emb=(np.abs(np.hypot(x/150,y/62)-1)<0.07)
+    hv=h01(P)
+    col=[(0.62,0.5,0.86,1) if emb[i] else ((0.84,0.76,0.98,1) if hv[i]>0.12 else (0.9,0.85,1,1)) for i in range(len(P))]
+    top=(y<-h+28)&~emb
+    col=[(0.93,0.9,1,1) if top[i] else col[i] for i in range(len(P))]
+    return P,col,[0]*len(P),[dict(k=0.55,plastic=0.035,brk=0.75,brk_in=0.75)],{},sp,12,"BAR OF SOAP"
+
+def icecube():
+    sp=11; s=360; x0,y0=CX-s/2,FLOOR-s
+    P=grid(x0,x0+s,y0,y0+s,sp)
+    r=40; cx_=np.clip(P[:,0],x0+r,x0+s-r); cy_=np.clip(P[:,1],y0+r,y0+s-r); P=P[np.hypot(P[:,0]-cx_,P[:,1]-cy_)<=r+0.1]
+    cxs,cys=CX,y0+s*0.55
+    # strawberry: heart-ish shape pointing down
+    dx=P[:,0]-cxs; dy=P[:,1]-cys
+    berry=((dx/95)**2+((dy+10)/80)**2<=1)|((np.abs(dx)<95*(1-(dy-20)/95))&(dy>10)&(dy<100))
+    leaf=(~berry)&(dy<-60)&(dy>-112)&(np.abs(dx)<70)&(np.abs(np.sin(np.arctan2(dy+75,dx)*5))>0.45)
+    hv=h01(P); col=[];grp=[]
+    for i in range(len(P)):
+        if berry[i]: col.append((0.98,0.9,0.5,1) if hv[i]<0.07 else (0.9,0.1+0.1*hv[i],0.18,1)); grp.append(1)
+        elif leaf[i]: col.append((0.2,0.62,0.22,1)); grp.append(1)
+        else:
+            e=min(P[i,0]-x0,x0+s-P[i,0],P[i,1]-y0,y0+s-P[i,1])
+            a=0.62 if e<1.6*sp else 0.32
+            col.append((0.88,0.97,1,a+0.25) if hv[i]>0.9 else (0.62,0.85,1,a)); grp.append(0)
+    groups=[dict(k=1.0,cells=26,brk=0.02,brk_in=0.25),dict(k=0.55,plastic=0.04,brk=0.5,brk_in=0.5)]
+    return P,col,grp,groups,{(0,1):(0.9,0.02)},sp,14,"ICE CUBE"
+
+def geode():
+    sp=13; F=FLOOR
+    ang=np.linspace(0,2*np.pi,15,endpoint=False); rr=np.array([215,228,220,235,212,224,216,232,222,214,229,218,236,213,226])
+    cy=F-200; poly=[(CX+rr[k]*np.cos(ang[k])*1.08,min(F,cy+rr[k]*np.sin(ang[k])*0.9)) for k in range(15)]
+    G=grid(CX-270,CX+270,cy-230,F,sp); G=G[pip(poly,G)]; d=dist_poly(poly,G)
+    shell=G[d<2.6*sp]; inner=G[d>3.2*sp]
+    hv=h01(shell); rock=[(0.42,0.38,0.34,1),(0.5,0.46,0.4,1),(0.35,0.31,0.28,1)]
+    col=[rock[int(v*97)%3] for v in hv]
+    rng=np.random.default_rng(31); dc=dist_poly(poly,inner)
+    am=[(0.62,0.28,0.95,1),(0.78,0.5,1,1),(0.45,0.18,0.8,1),(0.95,0.85,1,1)]
+    for k in range(len(inner)):
+        col.append((0.92,0.92,0.95,1) if dc[k]<3.6*sp and rng.random()<0.6 else am[rng.integers(4)])
+    P=np.vstack([shell,inner]); grp=[0]*len(shell)+[1]*len(inner)
+    groups=[dict(k=1.0,cells=11,brk=0.07,brk_in=0.5),dict(k=0.9,brk=0.04,brk_in=0.04,dots=True,bounce=0.62,r=0.56)]
+    hid=[rock[int(v*97)%3] for v in h01(P)]
+    return P,col,grp,groups,{},sp,12,"MYSTERY ROCK",hid
+
+VIDEOS[6]=[soap,icecube,geode]
+THEMES[6]=dict(bg=((0.32,0.15,0.09),(0.07,0.03,0.02)),header="PRESS TEST · OBJECT {r} OF 3",qcol=(0.55,1,0.85),
+  q={"BAR OF SOAP":"SLIPPERY ENOUGH TO ESCAPE?","ICE CUBE":"FROZEN SOLID… OR FRAGILE?","MYSTERY ROCK":"IT'S JUST A ROCK… RIGHT?"},
+  msg={"BAR OF SOAP":(2.0,"BUBBLE BATH!",(0.85,0.75,1,1)),"ICE CUBE":(None,"STRAWBERRY FREED!",(1,0.45,0.5,1)),"MYSTERY ROCK":(None,"IT WAS A GEODE!",(0.8,0.6,1,1))},
+  floor=0.6)

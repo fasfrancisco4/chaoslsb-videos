@@ -7,9 +7,9 @@ except ImportError: THEMES={}
 VID=int(sys.argv[1]); preview="preview" in sys.argv
 RT=8.0; RF=int(RT*FPS)
 TH=THEMES.get(VID,{})
-BURST={"MYSTERY BOX":70,"TREASURE CHEST":60,"JAR OF MARBLES":20}
-MAXT={"GIANT DONUT":2.1,"WATER BALLOON":0.7,"JAR OF MARBLES":5.3,"LAYER CAKE":3.2,"LIGHT BULB":1.6,"TREASURE CHEST":12.4,"WATERMELON":6.8,"PIÑATA":2.4,"MYSTERY BOX":11.5,"RUBIK'S CUBE":9.7,"EGG":0.9,"DIAMOND":99.9}
-SND={"GIANT DONUT":"wet","WATER BALLOON":"wet","JAR OF MARBLES":"glass","LAYER CAKE":"wet","LIGHT BULB":"glass","TREASURE CHEST":"wood","WATERMELON":"wet","PIÑATA":"paper","MYSTERY BOX":"paper","RUBIK'S CUBE":"plastic","EGG":"egg","DIAMOND":"diamond"}
+BURST={"MYSTERY ROCK":70,"MYSTERY BOX":70,"TREASURE CHEST":60,"JAR OF MARBLES":20}
+MAXT={"BAR OF SOAP":1.4,"ICE CUBE":3.8,"MYSTERY ROCK":27.5,"GIANT DONUT":2.1,"WATER BALLOON":0.7,"JAR OF MARBLES":5.3,"LAYER CAKE":3.2,"LIGHT BULB":1.6,"TREASURE CHEST":12.4,"WATERMELON":6.8,"PIÑATA":2.4,"MYSTERY BOX":11.5,"RUBIK'S CUBE":9.7,"EGG":0.9,"DIAMOND":99.9}
+SND={"BAR OF SOAP":"wet","ICE CUBE":"glass","MYSTERY ROCK":"rock","GIANT DONUT":"wet","WATER BALLOON":"wet","JAR OF MARBLES":"glass","LAYER CAKE":"wet","LIGHT BULB":"glass","TREASURE CHEST":"wood","WATERMELON":"wet","PIÑATA":"paper","MYSTERY BOX":"paper","RUBIK'S CUBE":"plastic","EGG":"egg","DIAMOND":"diamond"}
 def plate_y(t,top,depth=40):
     y0=top-70; ymin=FLOOR-depth
     if t<0.3: return y0
@@ -40,6 +40,11 @@ def draw(b,st,py,t,ri):
         rg=cairo.RadialGradient(gm[0],gm[1]-20,10,gm[0],gm[1]-20,420); rg.add_color_stop_rgba(0,1,0.85,0.45,0.75*gl); rg.add_color_stop_rgba(0.35,1,0.7,0.25,0.25*gl); rg.add_color_stop_rgba(1,1,0.6,0.2,0)
         c.set_source(rg); c.paint()
     hide=not st["revealed"] and st["hid"] is not None
+    if hide and st["name"]=="MYSTERY ROCK":
+        from scipy.spatial import ConvexHull
+        hv_=P[ConvexHull(P).vertices]; c.move_to(*hv_[0])
+        for q in hv_[1:]: c.line_to(*q)
+        c.close_path(); c.set_source_rgba(0.40,0.36,0.32,1); c.fill()
     for i in np.nonzero(b.free)[0]:
         if hide: c.set_source_rgba(*st["hid"][i]); c.arc(P[i,0],P[i,1],b.dr[i]*0.92 if st["name"]=="JAR OF MARBLES" else b.sp*0.78,0,6.29)
         else: c.set_source_rgba(*b.col[i]); c.arc(P[i,0],P[i,1],b.dr[i],0,6.29)
@@ -76,6 +81,12 @@ def draw(b,st,py,t,ri):
             n=max(2,int(len(path)*min(1,st["crack"]))); c.move_to(path[0][0]+sx,py-130+path[0][1])
             for x,y in path[1:n]: c.line_to(x+sx,py-130+y)
             c.stroke()
+    for bx,by,br,_,_,lf in st.get("bub",[]):
+        a=min(1,lf*2)
+        c.set_source_rgba(0.85,0.9,1,0.10*a); c.arc(bx,by,br,0,6.29); c.fill()
+        c.set_line_width(2.2); c.set_source_rgba(1,1,1,0.75*a); c.arc(bx,by,br,0,6.29); c.stroke()
+        c.set_source_rgba(1,1,1,0.9*a); c.arc(bx-br*0.35,by-br*0.35,max(1.5,br*0.18),0,6.29); c.fill()
+        c.set_line_width(1.5); c.set_source_rgba(1,0.6,0.95,0.45*a); c.arc(bx,by,br*0.82,3.6,4.6); c.stroke()
     c.set_source_rgba(0,0,0,0.55); c.rectangle(0,0,W,330); c.fill()
     text(c,TH.get("header","HYDRAULIC PRESS vs").format(r=ri+1),160,52,(1,1,1,0.75),False)
     text(c,st["label"],268,100,(1,1,1,min(1,t/0.3)))
@@ -124,10 +135,10 @@ for ri in rounds:
         if st["cy"] is not None and t<5.6:
             if name=="DIAMOND": st["tons"]=min(99.9,(t-st["ct"])*38)
             else: st["tons"]=MAXT[name]*max(0,(py-st["cy"])/max(1,FLOOR-40-st["cy"]))**2
-        if not st["revealed"] and tb>(40 if name!="EGG" else 6):
+        if not st["revealed"] and tb>(40 if name not in("EGG","MYSTERY ROCK") else 6):
             st["revealed"]=True
         if name in BURST and st["revealed"] and st["label"]==name:
-            st["label"]={"MYSTERY BOX":f"{nballs:,} BOUNCY BALLS","JAR OF MARBLES":f"{nballs:,} MARBLES!"}.get(name,f"{nballs:,} COINS & GEMS")
+            st["label"]={"MYSTERY ROCK":f"{nballs:,} AMETHYST CRYSTALS","MYSTERY BOX":f"{nballs:,} BOUNCY BALLS","JAR OF MARBLES":f"{nballs:,} MARBLES!"}.get(name,f"{nballs:,} COINS & GEMS")
             if name in TH.get("msg",{}): st["msg"]=TH["msg"][name][1:]
             m=b.grp==(2 if name=="JAR OF MARBLES" else 1); ctr=b.p[m].mean(0); d=b.p[m]-ctr; d/=np.linalg.norm(d,axis=1,keepdims=True)+1e-9
             gq=2 if name=="JAR OF MARBLES" else 1; b.alive[(b.grp[b.ij[:,0]]==gq)|(b.grp[b.ij[:,1]]==gq)]=False
@@ -146,7 +157,25 @@ for ri in rounds:
         if name=="GIANT DONUT" and st["ct"] is not None and t-st["ct"]>TH["msg"][name][0] and t<6.8: st["msg"]=TH["msg"][name][1:]
         if name=="GIANT DONUT" and t>=6.8: st["msg"]=None
         if name=="WATER BALLOON" and np.ptp(b.p[b.grp==1][:,0])>560 and not st["msg"]: st["msg"]=TH["msg"][name][1:]
-        events.append(dict(r=ri,snd=SND[name],broke=broke,contact=contact,mov=abs(plate_y(t+1/FPS,top)-plate_y(t,top)),hits=b.hits,stall=st["stall"],crack=st["crack"]))
+        pops=0
+        if name=="BAR OF SOAP":
+            B=st.setdefault("bub",[]); br_=np.random.default_rng(f)
+            if st["ct"] is not None and t<5.7:
+                prs=max(0,(py-st["cy"])/max(1,FLOOR-40-st["cy"]))
+                xs=b.p[:,0]; 
+                for _ in range(int(1+prs*7)):
+                    side=br_.choice([-1,1]); i=np.argmax(xs*side); 
+                    B.append([b.p[i,0]+side*br_.uniform(0,20),b.p[i,1]-br_.uniform(0,120),br_.uniform(8,34),side*br_.uniform(1,7),-br_.uniform(2,6),br_.uniform(1.2,3.2)])
+            nb=[]
+            for q in B:
+                q[0]+=q[3]+np.sin(t*5+q[2])*0.8; q[1]+=q[4]; q[3]*=0.96; q[4]-=0.04; q[5]-=1/FPS
+                if q[5]>0 and q[1]>340: nb.append(q)
+                else: pops+=1
+            st["bub"]=nb
+            if st["ct"] is not None and t-st["ct"]>TH["msg"][name][0] and t<6.8: st["msg"]=TH["msg"][name][1:]
+            if t>=6.8: st["msg"]=None
+        if name=="ICE CUBE" and tb>60 and not st["msg"]: st["msg"]=TH["msg"][name][1:]
+        events.append(dict(pops=pops,r=ri,snd=SND[name],broke=broke,contact=contact,mov=abs(plate_y(t+1/FPS,top)-plate_y(t,top)),hits=b.hits,stall=st["stall"],crack=st["crack"]))
         draw(b,st,py,t,ri)
         if preview and f in (20,60,110,160,215): surf.write_to_png(f"p{VID}_{ri}_{f}.png")
         if not preview: surf.flush(); ff.stdin.write(bytes(surf.get_data()))
