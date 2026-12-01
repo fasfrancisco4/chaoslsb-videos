@@ -37,6 +37,16 @@ for f in np.nonzero(hits>0)[0]:
     for _ in range(min(14,hits[f])):
         fq=rng.uniform(1200,3800); L=int(0.04*SR); tt=np.arange(L)/SR; o=f*spf+rng.integers(0,spf)
         out[o:o+L]+=np.sin(2*np.pi*fq*tt)*np.exp(-tt*90)*0.09
+bangs=np.array([e.get("bang",0) for e in ev])
+for f in np.nonzero(bangs>0)[0]:
+    s=f*spf; L=int(2.2*SR); tt=np.arange(L)/SR
+    boom=lp(rng.standard_normal(L),300)*np.exp(-tt*2.5)*3.0+np.sin(2*np.pi*42*tt*(1-0.15*tt))*np.exp(-tt*2)*1.4
+    clang=sum(np.sin(2*np.pi*fq*tt)*np.exp(-tt*dk) for fq,dk in ((523,3),(817,4),(1243,5),(1907,7)))*0.25
+    out[s:s+L]+=boom+clang+bp(rng.standard_normal(L),2000,9000)*np.exp(-tt*5)*0.6
+    for k in range(9):
+        o=s+int(rng.uniform(0.25,1.4)*SR); L2=int(0.3*SR); t2=np.arange(L2)/SR; fq=rng.uniform(300,900)
+        out[o:o+L2]+=(np.sin(2*np.pi*fq*t2)+0.5*np.sin(2*np.pi*fq*2.7*t2))*np.exp(-t2*14)*0.35
+    L3=int(3*SR); t3=np.arange(L3)/SR; out[s:s+L3]+=bp(rng.standard_normal(L3),800,5000)*np.exp(-t3*0.9)*0.12
 pops=np.array([e.get("pops",0) for e in ev])
 for f in np.nonzero(pops>0)[0]:
     for _ in range(min(5,pops[f])):

@@ -271,3 +271,73 @@ THEMES[6]=dict(bg=((0.32,0.15,0.09),(0.07,0.03,0.02)),header="PRESS TEST · OBJE
   q={"BAR OF SOAP":"SLIPPERY ENOUGH TO ESCAPE?","ICE CUBE":"FROZEN SOLID… OR FRAGILE?","MYSTERY ROCK":"IT'S JUST A ROCK… RIGHT?"},
   msg={"BAR OF SOAP":(2.0,"BUBBLE BATH!",(0.85,0.75,1,1)),"ICE CUBE":(None,"STRAWBERRY FREED!",(1,0.45,0.5,1)),"MYSTERY ROCK":(None,"IT WAS A GEODE!",(0.8,0.6,1,1))},
   floor=0.6)
+
+# ---- video 7: spaghetti bundle, snow globe, tungsten cube (press breaks) ----
+def spaghetti():
+    sp=9; F=FLOOR; hgt=410; top=F-hgt; nstr=11; per=3*sp; x0=CX-(nstr*per-sp)/2
+    pts=[];sid=[]
+    for k in range(nstr):
+        for cc in range(2):
+            for y in np.arange(top,F+1e-6,sp): pts.append((x0+k*per+cc*sp,y)); sid.append(k)
+    S=np.array(pts); sid=np.array(sid)
+    rib=grid(x0-sp,x0+nstr*per,F-hgt*0.52-22,F-hgt*0.52+22,sp); rib=rib[(np.abs(((rib[:,0]-x0)%per))>sp*0.5)&(np.abs(((rib[:,0]-x0)%per)-sp)>sp*0.5)]
+    rng=np.random.default_rng(7); pal=[(0.98,0.86,0.52,1),(0.95,0.8,0.42,1),(1,0.9,0.6,1),(0.93,0.76,0.38,1)]
+    sc=[pal[rng.integers(4)] for _ in range(nstr)]
+    col=[sc[s] for s in sid]+[(0.85,0.12,0.16,1) if int((p[0]-x0)//18)%2 else (0.98,0.95,0.9,1) for p in rib]
+    P=np.vstack([S,rib]); grp=[0]*len(S)+[1]*len(rib)
+    offs=rng.uniform(0,70,nstr); lens=rng.uniform(55,90,nstr)
+    def cf(Q):
+        k=np.clip(((Q[:,0]-x0+sp)//per).astype(int),0,nstr-1); return (k*100+((Q[:,1]-top+offs[k])//lens[k])).astype(int)
+    groups=[dict(k=1.0,cellfn=cf,brk=0.012,brk_in=0.25),dict(k=0.8,plastic=0.04,brk=0.5,brk_in=0.5)]
+    return P,col,grp,groups,{(0,1):(0.9,0.08)},sp,14,"SPAGHETTI"
+
+def snowglobe():
+    sp=12; F=FLOOR; R=190; gy=F-95-R+30
+    G=grid(CX-R,CX+R,gy-R,F,sp); x=G[:,0]; y=G[:,1]; r=np.hypot(x-CX,y-gy)
+    base=(y>F-95)&(np.abs(x-CX)<=150+0.45*(y-(F-95)))
+    sph=(r<=R)&(y<=F-95)
+    glass=G[sph&(r>R-1.6*sp)]
+    ins=G[sph&(r<=R-2.2*sp)]
+    hx=np.abs(ins[:,0]-CX); hyb=ins[:,1]
+    house=((hx<55)&(hyb>F-95-90)&(hyb<=F-95-2.2*sp+12))|((hyb<=F-95-90)&(hyb>F-95-150)&(hx<75-(F-95-90-hyb)*1.2))
+    tree=(np.abs(ins[:,0]-(CX+110))<30-0.3*np.maximum(0,(F-95-ins[:,1])-20))&(ins[:,1]>F-95-110)&(ins[:,1]<=F-95-2.2*sp+12)&~house
+    ground=(ins[:,1]>F-95-2.2*sp-14)&~house&~tree
+    solid=house|tree|ground
+    snow=ins[~solid]; rng=np.random.default_rng(41); snow=snow[rng.random(len(snow))<0.4]
+    B=G[base]
+    col=[(0.75,0.9,1,0.5) if h01(p[None])[0]>0.12 else (1,1,1,0.8) for p in glass]
+    col+=[(0.42,0.24,0.12,1) if int((p[1]-F)//22)%2 else (0.52,0.31,0.16,1) for p in B]
+    sol=ins[solid]; sc=[]
+    for p,hh,tt in zip(sol,house[solid],tree[solid]):
+        if tt: sc.append((0.12,0.5,0.3,1))
+        elif hh:
+            if p[1]<=F-95-90: sc.append((0.8,0.15,0.18,1))
+            elif abs(p[0]-CX)<16 and p[1]>F-95-60: sc.append((0.35,0.2,0.1,1))
+            elif abs(abs(p[0]-CX)-34)<10 and F-95-80<p[1]<F-95-58: sc.append((1,0.85,0.35,1))
+            else: sc.append((0.96,0.9,0.78,1))
+        else: sc.append((0.97,0.98,1,1))
+    col+=sc
+    col+=[(1,1,1,0.95) for _ in snow]
+    P=np.vstack([glass,B,sol,snow]); grp=[0]*len(glass)+[1]*len(B)+[3]*len(sol)+[2]*len(snow)
+    groups=[dict(k=1.0,cells=24,brk=0.011,brk_in=0.2),dict(k=1.0,plastic=0.03,brk=0.6,brk_in=0.6),
+            dict(k=0.9,brk=0.05,brk_in=0.05,dots=True,bounce=0.3,r=0.4),dict(k=0.8,plastic=0.04,brk=0.5,brk_in=0.5)]
+    hid=list(col)
+    return P,col,grp,groups,{(0,1):(1.0,0.02),(1,3):(1.0,0.3),(0,3):(1.0,0.02)},sp,14,"SNOW GLOBE",hid
+
+def tungsten():
+    sp=11; s=250; x0,y0=CX-s/2,FLOOR-s
+    P=grid(x0,x0+s,y0,y0+s,sp)
+    col=[]
+    for x,y in P:
+        u=(x-x0)/s; v=(y-y0)/s
+        if u+v<0.35 or (u<0.08) or (v<0.08): col.append((0.78,0.8,0.84,1))
+        elif u>0.92 or v>0.92: col.append((0.32,0.33,0.37,1))
+        else:
+            g=0.52+0.08*np.sin(u*40+v*3)*0.5; col.append((g,g*1.01,g*1.06,1))
+    return P,col,[0]*len(P),[dict(k=1.0)],{},sp,14,"TUNGSTEN CUBE"
+
+VIDEOS[7]=[spaghetti,snowglobe,tungsten]
+THEMES[7]=dict(bg=((0.13,0.21,0.14),(0.02,0.05,0.03)),header="PRESS LAB · TRIAL {r}",gap=190,qcol=(1,0.58,0.45),
+  q={"SPAGHETTI":"BEND… OR SNAP?","SNOW GLOBE":"WHERE DOES THE SNOW GO?","TUNGSTEN CUBE":"CAN THE PRESS CRUSH METAL?"},
+  msg={"SPAGHETTI":(None,"PASTA SHARDS!",(1,0.85,0.5,1)),"SNOW GLOBE":(None,"LET IT SNOW!",(0.85,0.95,1,1)),"TUNGSTEN CUBE":(None,"THE PRESS BROKE!",(1,0.45,0.3,1))},
+  floor=0.55)
