@@ -1,1 +1,7 @@
 kit/press/__pycache__/
+__pycache__/
+kit/threebody/*.mp4
+kit/threebody/*.wav
+kit/threebody/*.npz
+kit/threebody/events.json
+kit/threebody/search.txt
