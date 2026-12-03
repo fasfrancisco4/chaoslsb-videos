@@ -5,3 +5,8 @@ kit/threebody/*.wav
 kit/threebody/*.npz
 kit/threebody/events.json
 kit/threebody/search.txt
+kit/clacks/*.mp4
+kit/clacks/*.wav
+kit/clacks/*.png
+kit/clacks/timeline.json
+kit/clacks/__pycache__/
