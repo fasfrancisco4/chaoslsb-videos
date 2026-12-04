@@ -1,7 +1,7 @@
 # Builds the ambient soundtrack from events: python3 audio.py <out_dir> <n_scenes>
-import numpy as np, json, sys, wave
+import numpy as np, json, sys, wave, os
 from scipy.signal import oaconvolve
-SR = 48000; DUR = 270
+SR = 48000; DUR = int(os.environ.get('DUR', 270))
 OUT = sys.argv[1]; NS = int(sys.argv[2])
 TOT = DUR * NS
 mix = np.zeros(TOT * SR + SR, np.float32)
@@ -11,6 +11,10 @@ ROOTS = [220.0, 196.0, 233.08, 207.65, 220.0, 246.94, 196.0, 185.0, 207.65, 220.
 INSTR = ['bell', 'bell', 'marimba', 'bell', 'marimba', 'bell', 'bell', 'marimba', 'marimba', 'bell']
 GAP = [0.9, 0.8, 0.6, 1.2, 1.2, 0.9, 1.0, 1.2, 1.1, 1.0]
 rng = np.random.default_rng(1)
+# optional per-video override: AUDIO_CFG=cfg.json with ROOTS/INSTR/GAP lists
+if os.environ.get('AUDIO_CFG'):
+    _c = json.load(open(os.environ['AUDIO_CFG']))
+    ROOTS = _c.get('ROOTS', ROOTS); INSTR = _c.get('INSTR', INSTR); GAP = _c.get('GAP', GAP)
 
 
 def freq(root, idx):

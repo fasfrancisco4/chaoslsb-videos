@@ -33,7 +33,7 @@ def text(ctx, s, x, y, size, alpha, center=False, face="Fira Sans Light", col=(1
     e = ctx.text_extents(s)
     if center:
         x = x - e.width / 2 - e.x_bearing
-    ctx.move_to(x, y); ctx.set_source_rgba(*col, alpha); ctx.show_text(s)
+    ctx.move_to(x, y); ctx.set_source_rgba(*col, alpha); ctx.show_text(s); ctx.new_path()
 
 
 def glow(ctx, x, y, r, c, a=1.0):
