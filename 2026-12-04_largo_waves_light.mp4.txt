@@ -1,0 +1,14 @@
+25 minutes of slow, calming wave and light simulations to help you sleep, study or unwind. Ripples interfere, sunlight splits into colors inside a raindrop, strings ring in standing waves and a night ocean rolls under the moon, all with a soft ambient pad and gentle bells. No talking, just quiet physics in motion.
+
+Scenes:
+0:00 Ripple Tank Interference
+3:35 Light in a Raindrop
+7:10 Standing Waves on Strings
+10:45 Fourier Epicycles
+14:20 Night Ocean Swell
+17:55 Coupled Oscillators
+21:30 Rays Through a Lens
+
+All animations and music are generated with code (physics simulation + synthesized ambient sound).
+
+#relaxing #sleep #satisfying #physics #studymusic
