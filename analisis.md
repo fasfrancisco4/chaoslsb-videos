@@ -1,5 +1,68 @@
 # Análisis semanal del canal Chaos Lab
 
+## ▶ PRIORIDADES VIGENTES PARA LA PRODUCCIÓN (análisis del 2026-12-07) — las tareas de Shorts y de vídeo largo deben seguirlas
+Sustituye a cualquier prioridad anterior. No cambian las «Normas de YouTube» de cada tarea, que siguen mandando.
+
+### Shorts (1 al día → 7 por semana)
+- **HACER MÁS (~4 de cada 7 días, nunca el mismo formato dos días seguidos ni la misma mecánica):** experimento de física/matemáticas con resultado sorprendente + escala o secuencia numérica creciente + pregunta que el espectador quiera responder antes de la revelación (dominós 1,3× = 7.051 visitas; clacs de π = 4.373; braquistócrona = 3.615 en 2 días). Ideas nuevas en esa línea: carrera de rodadura aro vs disco vs esfera vs bloque «pick your color» (gana la esfera, inercia); papel doblado 42 veces → la Luna; arroz en el tablero de ajedrez (2^n); π con 10.000 dardos (Monte Carlo) o agujas de Buffon; Monty Hall simulado 10.000 veces («switch or stay?»); paradoja del cumpleaños con 23 bolas; slinky que cae y la base flota; péndulos acoplados que se pasan la energía; cuna de Newton con bolas cada vez más pesadas; Galton rehecho con otra estética y gancho («will it be fair?»).
+- **MANTENER (1–2 por semana):** péndulos (onda/caos), agujero negro u otros efectos espaciales con «rewind», carreras «pick your color» donde la física decida el ganador.
+- **REDUCIR:** prensa hidráulica **máximo 1 por semana** (media ~1.300 visitas y casi 0 suscriptores). Evitar formatos decorativos sin pregunta ni sorpresa (mosaico, visualizadores) y conceptos abstractos que no se entienden en 2 s (doble rendija: 49 % visto).
+- **NUEVOS:** al menos 2 de cada 7 días un formato que no esté en registro.md.
+- **Títulos/gancho:** secuencia numérica («1 kg, 100 kg, 10,000 kg… count the clacks»), reto con números («can 1 cm topple 2.5 m?»), resultado contraintuitivo sin destripar («the straight line came LAST»); emoji 😮/🤯; segundo hashtag #physics o #math (rinden más que #satisfying). Montaje y pregunta visibles en el primer fotograma; 26–32 s; final que enlace con el principio.
+- Variar en cada vídeo el diseño de sonido (escala, timbres, tempo): nada de base sonora repetida (política de spam por producción masiva).
+
+### Vídeos largos (lun/mié/vie)
+- Los 3 largos tienen 4–13 visitas: el formato «sleep» genérico no arranca solo. Incluir en cada largo 2–3 escenas que sean versiones lentas y claramente distintas (otra paleta, otro escenario) de las mecánicas que triunfan en Shorts: dominós que crecen, clacs que cuentan π, carrera cicloide, pendulum wave, espiral de agujero negro, Galton. El resto, escenas nuevas del tema del vídeo.
+- Título con gancho de curiosidad además de «for sleep», p. ej. «Fall Asleep to Mesmerizing Physics: Growing Dominoes, π Clacks & Pendulum Waves | 25 Min No Talking». Mencionar en la descripción las escenas de Shorts conocidos.
+
+---
+
+## 2026-12-07 (lunes) — semana 2
+
+Datos: Windsor.ai (YouTube Analytics hasta el 4-dic por el retraso habitual; visitas acumuladas del Data API a hoy). 27 vídeos públicos (24 Shorts + 3 largos).
+
+### Cifras clave
+- Suscriptores: **26** (+17 en la semana; 9 el 30-nov). Analytics: +23 / −2 entre el 27-nov y el 4-dic.
+- Visitas: **~34,2 k** acumuladas (suma por vídeo) → **últimos 7 días ≈ 25,5 k**; 28 d = 90 d ≈ 34,2 k (canal nacido el 27-nov).
+- Visitas comprometidas («engaged», las que contarán para el YPP desde feb-2027): ~13,6 k hasta el 4-dic (~47 % de las visitas).
+- Horas vistas: ~97 h en total, casi todas de Shorts; vídeos largos ≈ **0,3 h**.
+- Comentarios en la semana: 2 («DOMINO» y una corrección en la braquistócrona), ambos ya respondidos por la tarea diaria.
+
+### Por formato (visitas acumuladas · % medio visto · subs)
+| Formato / variante | Vídeos | Visitas medias | % visto | Subs |
+|---|---|---|---|---|
+| Experimento contraintuitivo con números (dominós 1,3×, clacs π, braquistócrona) | 3 | **5.013** | 91–105 % | 9 |
+| Pendulum wave | 1 | 2.050 | 73 % | 0 |
+| Agujero negro + rebobinado | 1 | 1.831 | 113 % | 3 |
+| Carreras «pick your color» (canicas, volteretas de péndulos) | 2 | 1.453 | 59–78 % | 3 |
+| Prensa hidráulica (distribución normal; sin contar la de hoy) | 4 | 1.309 | 54–70 % | 2 |
+| Batalla «bigger eats smaller» | 1 | 1.256 | 61 % | 0 |
+| Péndulo magnético/fractal · Hormiga de Langton (1 día) | 2 | 1.066 | 63 % | 1 |
+| Mosaico de pintura | 1 | 1.029 | 63 % | 0 |
+| Doble rendija | 1 | 805 | 49 % | 1 |
+| Demolición | 1 | 771 | 102 % (solo 29 % engaged) | 0 |
+| Tanda subida en bloque el 29-nov 08:04 (rings, bounce, Galton, 2 prensas) | 5 | 40 | — | 0 |
+| Vídeos largos «sleep» (45 min, waves & light, nature at dusk) | 3 | 7 | 10–19 % | 0 |
+| Vídeo sin título «29 de noviembre de 2026» (rlvuPaKxK-s) | 1 | 762 | 55 % | 2 |
+
+- **Top 3:** 1) dominós que crecen 1,3× (7.051, 31 s de media, 5 subs); 2) clacs que cuentan π (4.373, 91 %, 4 subs); 3) braquistócrona «la recta llega última» (3.615 en 2 días).
+- **Peores 3 (con distribución normal):** demolición (771), doble rendija (805, peor retención) y mosaico (1.029, 0 subs). Aparte, los **vídeos largos no arrancan** (4–13 visitas) y la tanda del 29-nov sigue muerta (efecto de subir 6 a la vez, no del formato).
+- **Hora:** todo se publica ya a las ~08:04 UTC; los mejores (dominó 06:27 UTC, π y braquistócrona 08:04 UTC) no muestran diferencia por hora. Sin conclusión aún.
+- **Títulos que funcionan:** números concretos en escalada + reto/pregunta + resultado contraintuitivo; #physics supera a #satisfying (prensa con #satisfying ≈ 1,3 k; física con #physics ≈ 3–7 k).
+
+### Monetización (YPP; requisitos en politicas.md, revisados el 1-dic)
+- Hasta el 31-ene-2027: 1.000 subs + 4.000 h (12 meses) o 10 M visitas de Shorts (90 d). Desde el 1-feb-2027: 1.000 subs + 8.000 h válidas (solo largos públicos) o 20 M visitas válidas (engaged, sin bucles) de Shorts en 90 d.
+- Progreso: suscriptores 26/1.000 = **2,6 %**; Shorts 90 d ~34 k/10 M = **0,34 %** (engaged ~14 k/20 M = 0,07 %); horas de largos ~0,3/4.000 = **0,01 %** (0,004 % de 8.000).
+- Ritmo: ~17 subs/semana → 1.000 en ~13 meses; ~25 k visitas/semana → ~0,33 M en 90 d (hace falta ×30–60). Para la vía Shorts se necesitan virales de 1 M+; para la vía horas, que los largos consigan tráfico (ahora ≈ 0).
+
+### Comunidad
+- Respondidos hoy: 0 (los 2 comentarios de la semana ya tenían respuesta). Spam retenido: 0. Ideas pedidas por la gente: ninguna nueva (el «DOMINO» del vídeo de dominós confirma el interés por ese formato). ideas_publico.md aún no existe.
+
+### Cambios hechos
+- **No se ha podido actualizar el prompt de las tareas programadas**: las ejecuciones automáticas no pueden modificar tareas sin aprobación de Francisco. Como las tareas «1 Short al día (auto)» y «vídeo largo relajante» leen analisis.md antes de producir, las prioridades se han puesto arriba en este archivo («PRIORIDADES VIGENTES»).
+- Texto completo del prompt propuesto para la tarea de Shorts, listo para aprobar: propuestas/2026-12-07_prompt_short_diario.md.
+- Nota: la tarea que el análisis debía ajustar («1 Short cada 4 horas (auto)») ya no existe; la actual es «Chaos Lab: 1 Short al día (auto)» (08:23) y la de largos «Chaos Lab: vídeo largo relajante (lun, mié, vie)».
+
 ## 2026-11-30 (lunes) — semana 1, solo informe
 
 **Sin ajustes de producción**: el canal tiene 3 días de datos (primer Short el 2026-11-27) y 15 vídeos públicos, por debajo del umbral de 7 días. Además, YouTube Analytics solo trae datos hasta el 27-nov (retraso de 2–3 días), así que las cifras por vídeo son visitas acumuladas del Data API.
