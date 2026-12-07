@@ -123,7 +123,7 @@ rounds=[int(a) for a in sys.argv[3:]] if preview else range(3)
 for ri in rounds:
     out=VIDEOS[VID][ri](); P,col,grp,groups,bonds,sp,iters,name=out[:8]; hid=np.array(out[8]) if len(out)>8 else None
     b=Body(P,col,grp,groups,bonds,sp,iters)
-    for _ in range(40 if name not in('DIAMOND','LIGHT BULB','GIANT DONUT','JAR OF MARBLES','SNOW GLOBE','TUNGSTEN CUBE','SPAGHETTI') else 0): b.step(-1e9)
+    for _ in range(40 if name not in('DIAMOND','LIGHT BULB','GIANT DONUT','JAR OF MARBLES','SNOW GLOBE','TUNGSTEN CUBE','SPAGHETTI','PIGGY BANK') else 0): b.step(-1e9)
     b.reset_rest(); top=b.p[:,1].min(); P0=b.p.copy()
     nballs=int((b.grp==BG.get(name,1)).sum()) if name in BURST else 0
     st=dict(glow=1.0 if name=="LIGHT BULB" else 0,hid=hid,name=name,label=name,revealed=hid is None,cy=None,tons=0.0,msg=None,shake=0,crack=0,crackpaths=[],ct=None,stall=0)
@@ -211,7 +211,7 @@ for ri in rounds:
             if st["ct"] is not None and t-st["ct"]>TH["msg"][name][0] and t<6.8: st["msg"]=TH["msg"][name][1:]
             if t>=6.8: st["msg"]=None
         if name=="ICE CUBE" and tb>60 and not st["msg"]: st["msg"]=TH["msg"][name][1:]
-        if name in("CHOCOLATE BAR","COCONUT") and tb>40 and not st["msg"]: st["msg"]=TH["msg"][name][1:]
+        if name in("CHOCOLATE BAR","COCONUT") and tb>40 and st["tons"]>(0.9 if name=="COCONUT" else 0) and not st["msg"]: st["msg"]=TH["msg"][name][1:]
         if name=="SPAGHETTI" and tb>40 and not st["msg"]: st["msg"]=TH["msg"][name][1:]
         events.append(dict(bang=bang,pops=pops,r=ri,snd=SND[name],broke=broke,contact=contact,mov=abs(plate_y(t+1/FPS,top)-plate_y(t,top)),hits=b.hits,stall=st["stall"],crack=st["crack"]))
         draw(b,st,py,t,ri)

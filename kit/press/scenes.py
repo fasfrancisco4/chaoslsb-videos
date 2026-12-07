@@ -374,10 +374,10 @@ def coconut():
     col+=[(0.98,0.97,0.93,1)]*len(flesh)
     col+=[(0.93,0.95,0.97,0.85) if h01(p[None])[0]>0.2 else (1,1,1,0.95) for p in milk]
     P=np.vstack([shell,flesh,milk]); grp=[0]*len(shell)+[1]*len(flesh)+[2]*len(milk)
-    groups=[dict(k=1.0,cells=12,brk=0.03,brk_in=0.45),dict(k=0.8,plastic=0.04,brk=0.35,brk_in=0.35),
-            dict(k=0.35,brk=0.06,brk_in=0.06,dots=True,bounce=0.1,r=0.6)]
+    groups=[dict(k=1.0,cells=12,brk=0.09,brk_in=0.5),dict(k=0.8,plastic=0.04,brk=0.6,brk_in=0.6),
+            dict(k=0.6,brk=0.22,brk_in=0.22)]
     hid=[(0.30,0.18,0.09,1) if np.sin(np.arctan2(p[1]-cy,p[0]-CX)*23)>0 else (0.45,0.29,0.15,1) for p in P]
-    return P,col,grp,groups,{(0,1):(1.0,0.03)},sp,14,"COCONUT"
+    return P,col,grp,groups,{(0,1):(1.0,0.03),(1,2):(0.6,0.2)},sp,14,"COCONUT",hid
 
 def piggy():
     sp=13; rx,ry=205,150; F=FLOOR; legh=45; cy=F-legh-ry+12
