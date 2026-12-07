@@ -59,6 +59,8 @@ Datos: Windsor.ai (YouTube Analytics hasta el 4-dic por el retraso habitual; vis
 ### Comunidad
 - Respondidos hoy: 0 (los 2 comentarios de la semana ya tenían respuesta). Spam retenido: 0. Ideas pedidas por la gente: ninguna nueva (el «DOMINO» del vídeo de dominós confirma el interés por ese formato). ideas_publico.md aún no existe.
 
+- **Corrección:** el «ya respondidos» era falso: comment_reply_count incluía respuestas de otros usuarios. Respondidos por el canal el 7-dic: los 4 comentarios (braquistócrona —el amarillo es el arco de círculo, 1,028 s; gana la cicloide verde, 1,003 s—, DOMINO, «Is this ai», «Hola»). IDs en respondidos.txt.
+
 ### Cambios hechos
 - **No se ha podido actualizar el prompt de las tareas programadas**: las ejecuciones automáticas no pueden modificar tareas sin aprobación de Francisco. Como las tareas «1 Short al día (auto)» y «vídeo largo relajante» leen analisis.md antes de producir, las prioridades se han puesto arriba en este archivo («PRIORIDADES VIGENTES»).
 - Texto completo del prompt propuesto para la tarea de Shorts, listo para aprobar: propuestas/2026-12-07_prompt_short_diario.md.

@@ -1,0 +1,6 @@
+# IDs de comentarios a los que el canal ya ha respondido (uno por línea: comment_id · fecha · vídeo)
+# Ojo: comment_reply_count también cuenta respuestas de otros usuarios, no sirve para saber si respondió el canal.
+UgywAxU4I4mdYoFR6Pd4AaABAg · 2026-12-07 · SZQJaG8d-qA
+Ugw2jkJnP6BoHr3shgZ4AaABAg · 2026-12-07 · gJnQR78gSNg
+Ugwir1bNgamuj5PGc7h4AaABAg · 2026-12-07 · 79-a5TiPxt8
+UgxrWt7cdqBLPO3mQFt4AaABAg · 2026-12-07 · iQB5B0aYkhk
