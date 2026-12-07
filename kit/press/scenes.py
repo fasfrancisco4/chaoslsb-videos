@@ -337,6 +337,81 @@ def tungsten():
     return P,col,[0]*len(P),[dict(k=1.0)],{},sp,14,"TUNGSTEN CUBE"
 
 VIDEOS[7]=[spaghetti,snowglobe,tungsten]
+
+# ---- video 8: chocolate bar (half foil), coconut, piggy bank (coins) ----
+def chocolate():
+    sp=11; w,h=440,230; x0,y0=CX-w/2,FLOOR-h
+    P=grid(x0,x0+w,y0,y0+h,sp)
+    nx,ny=4,2; sx,sy=w/nx,h/ny; foilx=x0+w*0.62
+    ix=np.clip(((P[:,0]-x0)//sx).astype(int),0,nx-1); iy=np.clip(((P[:,1]-y0)//sy).astype(int),0,ny-1)
+    lx=(P[:,0]-x0)-ix*sx; ly=(P[:,1]-y0)-iy*sy
+    groove=(np.minimum(lx,sx-lx)<sp*0.8)|(np.minimum(ly,sy-ly)<sp*0.8)
+    bevel=(lx<sp*2.2)|(ly<sp*2.2)
+    foil=P[:,0]>foilx
+    hv=h01(P); col=[];grp=[]
+    for i in range(len(P)):
+        if foil[i]:
+            v=0.62+0.33*((np.sin(P[i,0]*0.21+P[i,1]*0.13)+np.sin(P[i,1]*0.37-P[i,0]*0.05))*0.25+0.5)
+            col.append((v,v,v*1.04,1) if hv[i]>0.06 else (1,1,1,1)); grp.append(1)
+        elif groove[i]: col.append((0.24,0.12,0.06,1)); grp.append(0)
+        elif bevel[i]: col.append((0.55,0.32,0.18,1)); grp.append(0)
+        else: col.append((0.42,0.23,0.12,1)); grp.append(0)
+    cf=lambda Q:(np.clip(((Q[:,0]-x0)//sx),0,nx-1)+nx*np.clip(((Q[:,1]-y0)//sy),0,ny-1)).astype(int)
+    groups=[dict(k=1.0,brk=0.012,brk_in=0.3,cellfn=cf),dict(k=0.7,plastic=0.05,brk=0.6,brk_in=0.6)]
+    return P,col,grp,groups,{(0,1):(0.8,0.05)},sp,12,"CHOCOLATE BAR"
+
+def coconut():
+    sp=12; rx,ry=190,170; cy=FLOOR-ry-1
+    def inside(Q,s=0): return ((Q[:,0]-CX)/(rx-s))**2+((Q[:,1]-cy)/(ry-s))**2<=1
+    G=grid(CX-rx,CX+rx,cy-ry,cy+ry,sp); G=G[inside(G)]
+    shell=G[~inside(G,1.7*sp)]; flesh=G[inside(G,1.7*sp)&~inside(G,3.4*sp)]; milk=G[inside(G,3.9*sp)]
+    hv=h01(shell); ang=np.arctan2(shell[:,1]-cy,shell[:,0]-CX)
+    col=[(0.30,0.18,0.09,1) if np.sin(ang[i]*23+hv[i]*3)>0 else (0.45,0.29,0.15,1) for i in range(len(shell))]
+    # three "eyes" near top
+    for i,p in enumerate(shell):
+        for ex in (-30,0,30):
+            if np.hypot(p[0]-(CX+ex),p[1]-(cy-ry+16+(8 if ex==0 else 0)))<11: col[i]=(0.14,0.08,0.04,1)
+    col+=[(0.98,0.97,0.93,1)]*len(flesh)
+    col+=[(0.93,0.95,0.97,0.85) if h01(p[None])[0]>0.2 else (1,1,1,0.95) for p in milk]
+    P=np.vstack([shell,flesh,milk]); grp=[0]*len(shell)+[1]*len(flesh)+[2]*len(milk)
+    groups=[dict(k=1.0,cells=12,brk=0.03,brk_in=0.45),dict(k=0.8,plastic=0.04,brk=0.35,brk_in=0.35),
+            dict(k=0.35,brk=0.06,brk_in=0.06,dots=True,bounce=0.1,r=0.6)]
+    hid=[(0.30,0.18,0.09,1) if np.sin(np.arctan2(p[1]-cy,p[0]-CX)*23)>0 else (0.45,0.29,0.15,1) for p in P]
+    return P,col,grp,groups,{(0,1):(1.0,0.03)},sp,14,"COCONUT"
+
+def piggy():
+    sp=13; rx,ry=205,150; F=FLOOR; legh=45; cy=F-legh-ry+12
+    def body(Q,s=0): return ((Q[:,0]-CX)/(rx-s))**2+((Q[:,1]-cy)/(ry-s))**2<=1
+    G=grid(CX-rx-60,CX+rx+60,cy-ry-60,F,sp); x=G[:,0]; y=G[:,1]
+    snout=np.hypot((x-(CX+rx+8))/34,(y-(cy+5))/44)<=1
+    ears=np.zeros(len(G),bool)
+    for ex in (-95,55):
+        ax,ay=CX+ex,cy-ry+30; ears|=(y<ay)&(y>ay-62)&(np.abs(x-(ax+18))<(y-(ay-62))*0.55)
+    legs=np.zeros(len(G),bool)
+    for lx_ in (-130,-55,55,130): legs|=(np.abs(x-(CX+lx_))<22)&(y>cy+ry*0.55)&(y<=F)
+    tail=np.hypot(x-(CX-rx-14),y-(cy-30))<14
+    m=body(G)|snout|ears|legs|tail; G=G[m]
+    hollow=body(G,1.7*sp); shell=G[~hollow]; inner=G[body(G,2.3*sp)]
+    col=[]
+    for p in shell:
+        px,py_=p
+        if np.hypot((px-(CX+rx+8))/34,(py_-(cy+5))/44)<=1:
+            col.append((0.62,0.22,0.36,1) if any(np.hypot(px-(CX+rx+8),py_-(cy+5+d))<8 for d in (-14,14)) else (1,0.62,0.74,1))
+        elif np.hypot(px-(CX+rx-55),py_-(cy-50))<11: col.append((0.12,0.06,0.1,1))
+        elif abs(px-(CX-10))<38 and abs(py_-(cy-ry+6))<9: col.append((0.35,0.1,0.2,1))
+        else: col.append((1,0.5,0.66,1) if h01(p[None])[0]>0.1 else (1,0.72,0.82,1))
+    rng=np.random.default_rng(17); cc=[(1,0.82,0.25,1),(0.92,0.7,0.15,1),(0.82,0.84,0.88,1),(0.7,0.72,0.78,1),(0.85,0.5,0.28,1)]
+    col+=[cc[rng.integers(5)] for _ in inner]
+    P=np.vstack([shell,inner]); grp=[0]*len(shell)+[1]*len(inner)
+    groups=[dict(k=1.0,cells=16,brk=0.04,brk_in=0.35),dict(k=0.9,brk=0.05,brk_in=0.05,dots=True,bounce=0.5,r=0.56)]
+    hid=list(col[:len(shell)])+[(1,0.5,0.66,1)]*len(inner)
+    return P,col,grp,groups,{},sp,12,"PIGGY BANK",hid
+
+VIDEOS[8]=[chocolate,coconut,piggy]
+THEMES[8]=dict(bg=((0.03,0.22,0.24),(0.01,0.04,0.05)),header="DAILY CRUSH · NO. {r}",qcol=(1,0.62,0.82),
+  q={"CHOCOLATE BAR":"CLEAN SQUARES OR CRUMBS?","COCONUT":"HOW MANY TONS FOR A COCONUT?","PIGGY BANK":"HOW MUCH IS INSIDE?"},
+  msg={"CHOCOLATE BAR":(None,"SNAP! SNAP! SNAP!",(1,0.8,0.55,1)),"COCONUT":(None,"COCONUT MILK!",(0.95,0.97,1,1)),"PIGGY BANK":(None,"SAVINGS UNLOCKED!",(1,0.85,0.3,1))},
+  floor=0.6)
 THEMES[7]=dict(bg=((0.13,0.21,0.14),(0.02,0.05,0.03)),header="PRESS LAB · TRIAL {r}",gap=190,qcol=(1,0.58,0.45),
   q={"SPAGHETTI":"BEND… OR SNAP?","SNOW GLOBE":"WHERE DOES THE SNOW GO?","TUNGSTEN CUBE":"CAN THE PRESS CRUSH METAL?"},
   msg={"SPAGHETTI":(None,"PASTA SHARDS!",(1,0.85,0.5,1)),"SNOW GLOBE":(None,"LET IT SNOW!",(0.85,0.95,1,1)),"TUNGSTEN CUBE":(None,"THE PRESS BROKE!",(1,0.45,0.3,1))},

@@ -7,10 +7,10 @@ except ImportError: THEMES={}
 VID=int(sys.argv[1]); preview="preview" in sys.argv
 RT=8.0; RF=int(RT*FPS)
 TH=THEMES.get(VID,{})
-BURST={"MYSTERY ROCK":70,"MYSTERY BOX":70,"TREASURE CHEST":60,"JAR OF MARBLES":20,"SNOW GLOBE":15}
+BURST={"MYSTERY ROCK":70,"MYSTERY BOX":70,"TREASURE CHEST":60,"JAR OF MARBLES":20,"SNOW GLOBE":15,"PIGGY BANK":60}
 IND=("DIAMOND","TUNGSTEN CUBE"); PIN=("SPAGHETTI","SNOW GLOBE"); BG={"JAR OF MARBLES":2,"SNOW GLOBE":2}
-MAXT={"BAR OF SOAP":1.4,"ICE CUBE":3.8,"MYSTERY ROCK":27.5,"GIANT DONUT":2.1,"WATER BALLOON":0.7,"JAR OF MARBLES":5.3,"LAYER CAKE":3.2,"LIGHT BULB":1.6,"TREASURE CHEST":12.4,"WATERMELON":6.8,"PIÑATA":2.4,"MYSTERY BOX":11.5,"RUBIK'S CUBE":9.7,"EGG":0.9,"DIAMOND":99.9,"SPAGHETTI":1.3,"SNOW GLOBE":2.2,"TUNGSTEN CUBE":99.9}
-SND={"BAR OF SOAP":"wet","ICE CUBE":"glass","MYSTERY ROCK":"rock","GIANT DONUT":"wet","WATER BALLOON":"wet","JAR OF MARBLES":"glass","LAYER CAKE":"wet","LIGHT BULB":"glass","TREASURE CHEST":"wood","WATERMELON":"wet","PIÑATA":"paper","MYSTERY BOX":"paper","RUBIK'S CUBE":"plastic","EGG":"egg","DIAMOND":"diamond","SPAGHETTI":"plastic","SNOW GLOBE":"glass","TUNGSTEN CUBE":"diamond"}
+MAXT={"BAR OF SOAP":1.4,"ICE CUBE":3.8,"MYSTERY ROCK":27.5,"GIANT DONUT":2.1,"WATER BALLOON":0.7,"JAR OF MARBLES":5.3,"LAYER CAKE":3.2,"LIGHT BULB":1.6,"TREASURE CHEST":12.4,"WATERMELON":6.8,"PIÑATA":2.4,"MYSTERY BOX":11.5,"RUBIK'S CUBE":9.7,"EGG":0.9,"DIAMOND":99.9,"SPAGHETTI":1.3,"SNOW GLOBE":2.2,"TUNGSTEN CUBE":99.9,"CHOCOLATE BAR":1.1,"COCONUT":4.6,"PIGGY BANK":3.4}
+SND={"BAR OF SOAP":"wet","ICE CUBE":"glass","MYSTERY ROCK":"rock","GIANT DONUT":"wet","WATER BALLOON":"wet","JAR OF MARBLES":"glass","LAYER CAKE":"wet","LIGHT BULB":"glass","TREASURE CHEST":"wood","WATERMELON":"wet","PIÑATA":"paper","MYSTERY BOX":"paper","RUBIK'S CUBE":"plastic","EGG":"egg","DIAMOND":"diamond","SPAGHETTI":"plastic","SNOW GLOBE":"glass","TUNGSTEN CUBE":"diamond","CHOCOLATE BAR":"plastic","COCONUT":"wood","PIGGY BANK":"glass"}
 def plate_y(t,top,depth=40):
     y0=top-TH.get("gap",70); ymin=FLOOR-depth
     if t<0.3: return y0
@@ -152,7 +152,7 @@ for ri in rounds:
         if not st["revealed"] and tb>(40 if name not in("EGG","MYSTERY ROCK") else 6):
             st["revealed"]=True
         if name in BURST and st["revealed"] and st["label"]==name:
-            st["label"]={"MYSTERY ROCK":f"{nballs:,} AMETHYST CRYSTALS","MYSTERY BOX":f"{nballs:,} BOUNCY BALLS","JAR OF MARBLES":f"{nballs:,} MARBLES!","SNOW GLOBE":f"{nballs:,} SNOWFLAKES FREE"}.get(name,f"{nballs:,} COINS & GEMS")
+            st["label"]={"MYSTERY ROCK":f"{nballs:,} AMETHYST CRYSTALS","MYSTERY BOX":f"{nballs:,} BOUNCY BALLS","JAR OF MARBLES":f"{nballs:,} MARBLES!","SNOW GLOBE":f"{nballs:,} SNOWFLAKES FREE","PIGGY BANK":f"{nballs:,} COINS INSIDE!"}.get(name,f"{nballs:,} COINS & GEMS")
             if name in TH.get("msg",{}): st["msg"]=TH["msg"][name][1:]
             m=b.grp==BG.get(name,1); ctr=b.p[m].mean(0); d=b.p[m]-ctr; d/=np.linalg.norm(d,axis=1,keepdims=True)+1e-9
             gq=BG.get(name,1); b.alive[(b.grp[b.ij[:,0]]==gq)|(b.grp[b.ij[:,1]]==gq)]=False
@@ -211,6 +211,7 @@ for ri in rounds:
             if st["ct"] is not None and t-st["ct"]>TH["msg"][name][0] and t<6.8: st["msg"]=TH["msg"][name][1:]
             if t>=6.8: st["msg"]=None
         if name=="ICE CUBE" and tb>60 and not st["msg"]: st["msg"]=TH["msg"][name][1:]
+        if name in("CHOCOLATE BAR","COCONUT") and tb>40 and not st["msg"]: st["msg"]=TH["msg"][name][1:]
         if name=="SPAGHETTI" and tb>40 and not st["msg"]: st["msg"]=TH["msg"][name][1:]
         events.append(dict(bang=bang,pops=pops,r=ri,snd=SND[name],broke=broke,contact=contact,mov=abs(plate_y(t+1/FPS,top)-plate_y(t,top)),hits=b.hits,stall=st["stall"],crack=st["crack"]))
         draw(b,st,py,t,ri)
