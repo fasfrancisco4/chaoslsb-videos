@@ -15,16 +15,26 @@ rng = np.random.default_rng(1)
 if os.environ.get('AUDIO_CFG'):
     _c = json.load(open(os.environ['AUDIO_CFG']))
     ROOTS = _c.get('ROOTS', ROOTS); INSTR = _c.get('INSTR', INSTR); GAP = _c.get('GAP', GAP)
+    PENT = _c.get('SCALE', PENT)          # any scale (semitones within an octave)
+    PADR = _c.get('PAD', None)            # optional pad partials [[ratio, amp], ...]
+else:
+    _c = {}
+PADR = _c.get('PAD', None) if _c else None
+NS_ = len(PENT)
 
 
 def freq(root, idx):
-    semi = PENT[idx % 5] + 12 * (idx // 5)
+    semi = PENT[idx % NS_] + 12 * (idx // NS_)
     return root * 2 ** (semi / 12)
 
 
 def note(f, instr, vel):
     if instr == 'bell':
         parts = [(1, 1, 3.6), (2.0, 0.3, 2.2), (2.76, 0.18, 1.5), (5.4, 0.05, 0.6)]; L = 5.0
+    elif instr == 'kalimba':
+        parts = [(1, 1, 1.9), (2.0, 0.08, 0.5), (5.95, 0.10, 0.12), (8.9, 0.03, 0.05)]; L = 3.2
+    elif instr == 'glass':
+        parts = [(1, 1, 4.5), (2.0, 0.22, 3.0), (3.0, 0.07, 2.0)]; L = 6.0
     else:
         parts = [(1, 1, 1.5), (3.93, 0.12, 0.35), (9.2, 0.03, 0.1)]; L = 2.5
     t = np.arange(int(L * SR)) / SR
@@ -32,7 +42,7 @@ def note(f, instr, vel):
     for r, a, d in parts:
         if f * r < 9000:
             y += a * np.sin(2 * np.pi * f * r * t) * np.exp(-t / d)
-    att = np.minimum(t / 0.012, 1)
+    att = np.minimum(t / (0.09 if instr == 'glass' else 0.012), 1)
     rel = np.minimum((L - t) / 0.3, 1)
     return (y * att * rel * vel).astype(np.float32)
 
@@ -40,7 +50,7 @@ def note(f, instr, vel):
 def pad(root, n):
     t = np.arange(n) / SR
     y = np.zeros(n)
-    for k, (r, a) in enumerate([(0.5, 0.5), (0.75, 0.35), (1.0, 0.3), (1.25, 0.18), (1.5, 0.12)]):
+    for k, (r, a) in enumerate(PADR or [(0.5, 0.5), (0.75, 0.35), (1.0, 0.3), (1.25, 0.18), (1.5, 0.12)]):
         f = root * r
         lfo = 0.65 + 0.35 * np.sin(2 * np.pi * t / (17 + 6 * k) + k)
         y += a * lfo * (np.sin(2 * np.pi * f * t) + 0.6 * np.sin(2 * np.pi * (f + 0.18) * t + k)
@@ -67,7 +77,7 @@ for s in range(NS):
             if t - lastc < 4: continue
             lastc = t; last = t
             for j, d in enumerate([0, 2, 4]):
-                y = note(freq(root, idx % 5 + d), 'bell', 0.22 * vel)
+                y = note(freq(root, idx % NS_ + d), 'bell', 0.22 * vel)
                 i0 = int((t + 0.09 * j) * SR); buf[i0:i0 + len(y)] += y[:len(buf) - i0]
             continue
         if t - last < GAP[s]: continue
