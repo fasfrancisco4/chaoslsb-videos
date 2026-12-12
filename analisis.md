@@ -16,6 +16,10 @@ Sustituye a cualquier prioridad anterior. No cambian las «Normas de YouTube» d
 - **Recopilatorio del viernes 11-dic:** re-renderizar en horizontal y en versión ampliada (otra variante/paleta): 1) dominós que crecen 1,3×, 2) clacs que cuentan π, 3) braquistócrona/tautócrona, 4) pendulum wave, 5) agujero negro + rebobinado, 6) carrera de canicas «pick your color», 7) volteretas de péndulos dobles, 8) péndulo magnético/fractal, 9) hormiga de Langton, 10) bigger eats smaller, 11) anillo que se llena hasta estallar, 12) prensa: el mejor trío (geoda / cubo de tungsteno). Título con números y gancho, capítulos en la descripción.
 - Título con gancho de curiosidad además de «for sleep», p. ej. «Fall Asleep to Mesmerizing Physics: Growing Dominoes, π Clacks & Pendulum Waves | 25 Min No Talking». Mencionar en la descripción las escenas de Shorts conocidos.
 
+### ⏳ Pendiente para el análisis del 14-dic (decisión de Francisco)
+- El primer recopilatorio («12 Physics Simulations That Break Your Intuition…», eg_ZUS_LsHk, 11-dic) lleva ~98 visitas y casi 5 h vistas en su primer día (dato de Francisco en YouTube Studio), frente a 7–20 visitas de cada largo relajante.
+- Francisco quiere esperar a confirmarlo: el lunes, comparar recopilatorio vs relajantes (visitas, horas, duración media, % visto, suscriptores). Si se confirma, PROPONERLE pasar a 2 largos recopilatorios/dinámicos (mié y vie) + 1 relajante (lun). No cambiar la tarea sin su aprobación.
+
 ---
 
 ## 2026-12-07 (lunes) — semana 2
