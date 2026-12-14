@@ -1,24 +1,82 @@
 # Análisis semanal del canal Chaos Lab
 
-## ▶ PRIORIDADES VIGENTES PARA LA PRODUCCIÓN (análisis del 2026-12-07) — las tareas de Shorts y de vídeo largo deben seguirlas
+## ▶ PRIORIDADES VIGENTES PARA LA PRODUCCIÓN (análisis del 2026-12-14) — las tareas de Shorts y de vídeo largo deben seguirlas
 Sustituye a cualquier prioridad anterior. No cambian las «Normas de YouTube» de cada tarea, que siguen mandando.
 
-### Shorts (2 al día → 14 por semana; el 2.º programado a las 19:00)
-- **HACER MÁS (~8 de cada 14 Shorts, nunca el mismo formato en dos Shorts seguidos ni la misma mecánica):** experimento de física/matemáticas con resultado sorprendente + escala o secuencia numérica creciente + pregunta que el espectador quiera responder antes de la revelación (dominós 1,3× = 7.051 visitas; clacs de π = 4.373; braquistócrona = 3.615 en 2 días). Ideas nuevas en esa línea: carrera de rodadura aro vs disco vs esfera vs bloque «pick your color» (gana la esfera, inercia); papel doblado 42 veces → la Luna; arroz en el tablero de ajedrez (2^n); π con 10.000 dardos (Monte Carlo) o agujas de Buffon; Monty Hall simulado 10.000 veces («switch or stay?»); paradoja del cumpleaños con 23 bolas; slinky que cae y la base flota; péndulos acoplados que se pasan la energía; cuna de Newton con bolas cada vez más pesadas; Galton rehecho con otra estética y gancho («will it be fair?»).
-- **MANTENER (3–4 por semana):** péndulos (onda/caos), agujero negro u otros efectos espaciales con «rewind», carreras «pick your color» donde la física decida el ganador.
-- **REDUCIR:** prensa hidráulica **máximo 1 por semana** (media ~1.300 visitas y casi 0 suscriptores). Evitar formatos decorativos sin pregunta ni sorpresa (mosaico, visualizadores) y conceptos abstractos que no se entienden en 2 s (doble rendija: 49 % visto).
-- **NUEVOS:** al menos 4 de cada 14 Shorts un formato que no esté en registro.md.
-- **Títulos/gancho:** secuencia numérica («1 kg, 100 kg, 10,000 kg… count the clacks»), reto con números («can 1 cm topple 2.5 m?»), resultado contraintuitivo sin destripar («the straight line came LAST»); emoji 😮/🤯; segundo hashtag #physics o #math (rinden más que #satisfying). Montaje y pregunta visibles en el primer fotograma; 26–32 s; final que enlace con el principio.
-- Variar en cada vídeo el diseño de sonido (escala, timbres, tempo): nada de base sonora repetida (política de spam por producción masiva).
+### ⚠ Situación de la cola (14-dic)
+- Windsor solo permite **1 subida al día**: la cola tiene 5 Shorts (coupled, slinky, birthday, anglerace, earthtunnel) y el largo «gentle gravity» espera fuera. Mientras siga así, la tarea de Shorts no crea nada (regla de cola ≥ 6) y cada largo de lun/mié/vie le quita el hueco a un Short. Decisión pendiente de Francisco (ver la sección del 14-dic). Cuando la producción se reanude, seguir estas prioridades.
 
-### Vídeos largos (lun y mié relajantes, vie recopilatorio)
-- Los 3 largos tienen 4–13 visitas: el formato «sleep» genérico no arranca solo. Incluir en cada largo 2–3 escenas que sean versiones lentas y claramente distintas (otra paleta, otro escenario) de las mecánicas que triunfan en Shorts: dominós que crecen, clacs que cuentan π, carrera cicloide, pendulum wave, espiral de agujero negro, Galton. El resto, escenas nuevas del tema del vídeo.
-- **Recopilatorio del viernes 11-dic:** re-renderizar en horizontal y en versión ampliada (otra variante/paleta): 1) dominós que crecen 1,3×, 2) clacs que cuentan π, 3) braquistócrona/tautócrona, 4) pendulum wave, 5) agujero negro + rebobinado, 6) carrera de canicas «pick your color», 7) volteretas de péndulos dobles, 8) péndulo magnético/fractal, 9) hormiga de Langton, 10) bigger eats smaller, 11) anillo que se llena hasta estallar, 12) prensa: el mejor trío (geoda / cubo de tungsteno). Título con números y gancho, capítulos en la descripción.
-- Título con gancho de curiosidad además de «for sleep», p. ej. «Fall Asleep to Mesmerizing Physics: Growing Dominoes, π Clacks & Pendulum Waves | 25 Min No Talking». Mencionar en la descripción las escenas de Shorts conocidos.
+### Shorts
+- **HACER MÁS (~60 %, nunca el mismo formato dos veces seguidas ni la misma mecánica):** experimento FÍSICO contraintuitivo + escala numérica que crece + pregunta antes de la revelación. Es, con diferencia, lo que más rinde: dominós 1,3× (7.052), clacs de π (4.442), braquistócrona (3.743) y **bolas apiladas «the top one flies 225 m»** (2.594 y 6 suscriptores, el que más suscriptores ha dado). Ideas nuevas en esa línea: bola que rebota en un tren de muelles/«cuántos rebotes para parar»; balancín/catapulta con masas ×10; cuerda que se enrolla en un poste (efecto cabrestante: 1 kg sujeta 1.000 kg con 5 vueltas); tiro horizontal vs caída libre «¿cuál llega antes?»; cadena que sale sola de un vaso (efecto Mould); péndulo con muelle que alterna rebote y balanceo; pelota en barril que gira cada vez más rápido; cuna de Newton con bolas cada vez más pesadas; colisión bola grande/pequeña «¿cuánto sube?» con 5, 10, 20 bolas.
+- **MANTENER (2–3 de cada 7):** pendulum wave y péndulos (2.052), agujero negro/espacio con «rewind» (1.831), carreras «pick your color» donde la física decide (1.416–1.489; la de rodadura se publica hoy). Crecimiento exponencial (papel 42 dobleces 1.239, arroz 1.164, tarro 905 en 1 día): sí, pero máximo 1 por semana y con un objeto físico grande al final, no solo un número.
+- **REDUCIR:** prensa hidráulica **máximo 1 cada 2 semanas** (la última, chocolate/coco/hucha, 590 visitas y 50 % visto). Probabilidad/estadística abstracta (Monty Hall 616, agujas de Buffon 989 con 55 % visto): solo si el resultado se ve físicamente y en los 2 primeros segundos; nada de gráficos de contadores. Nada de formatos decorativos sin pregunta (mosaico, visualizadores) ni conceptos que no se entienden en 2 s (doble rendija).
+- **NUEVOS:** al menos 25 % (2 de cada 7) formatos que no estén en registro.md.
+- **Títulos/gancho:** cifra concreta y desmesurada en el título («…the top one flies 225 m», «can 1 cm topple 2.5 m?», «count the clacks — the answer is π»); verbo de acción al inicio (Drop, Fold, Each…); #physics rinde más que #math y #satisfying. Montaje y pregunta visibles en el primer fotograma; 26–32 s; final que conecte con el principio. Sonido distinto en cada vídeo.
 
-### ⏳ Pendiente para el análisis del 14-dic (decisión de Francisco)
-- El primer recopilatorio («12 Physics Simulations That Break Your Intuition…», eg_ZUS_LsHk, 11-dic) lleva ~98 visitas y casi 5 h vistas en su primer día (dato de Francisco en YouTube Studio), frente a 7–20 visitas de cada largo relajante.
-- Francisco quiere esperar a confirmarlo: el lunes, comparar recopilatorio vs relajantes (visitas, horas, duración media, % visto, suscriptores). Si se confirma, PROPONERLE pasar a 2 largos recopilatorios/dinámicos (mié y vie) + 1 relajante (lun). No cambiar la tarea sin su aprobación.
+### Vídeos largos
+- **Confirmado: el recopilatorio gana con mucha diferencia.** «12 Physics Simulations That Break Your Intuition…» (11-dic): 155 visitas, 4,65 h vistas en su 1.er día de datos, 3:43 de media; los 4 relajantes: 13–21 visitas y ≤ 0,6 h cada uno. El 80 % de las horas válidas del canal vienen del recopilatorio.
+- **Recopilatorio del viernes 18-dic:** otro «Best of» con experimentos distintos del 11-dic o variantes nuevas: 1) bolas apiladas (1→6 bolas), 2) papel doblado hasta la Luna, 3) arroz en el tablero, 4) tarro que se duplica, 5) carrera de rodadura aro/disco/bola, 6) péndulos acoplados, 7) muelle que flota, 8) paradoja del cumpleaños, 9) ángulos de lanzamiento, 10) túnel a través de la Tierra, 11) hormiga de Langton (otra regla), 12) clacs de π con variante nueva. Título con número + «Break Your Intuition / You Won't Believe» + 2–3 escenas; capítulos en la descripción.
+- Relajantes: mientras Francisco no decida, mantener, pero incluir 3+ escenas basadas en los Shorts de éxito y título con gancho.
+
+---
+
+## 2026-12-14 (lunes) — semana 3
+
+Datos: Windsor.ai (YouTube Analytics hasta el 11-dic por el retraso habitual; visitas acumuladas y suscriptores del Data API a hoy). 35 vídeos públicos (30 Shorts + 5 largos) + 1 programado (rodadura, 19:00).
+
+### Cifras clave
+- Suscriptores: **34** (+8 en la semana; +17 la anterior). Analytics: 39 ganados / 11 perdidos desde el 27-nov.
+- Visitas: **42.560** en total → **últimos 7 días ≈ 8,4 k** (34,2 k → 42,6 k; la semana anterior +25,5 k). 28 d = 90 d ≈ 42,6 k (canal nacido el 27-nov). Analytics 5–11 dic: 11,4 k visitas, 5,5 k engaged, 44 h.
+- **Causa principal de la caída:** Windsor solo deja 1 subida al día → esta semana se publicaron 7 Shorts en vez de 14, los de tarde se atascaron en la cola (5 pendientes) y desde hoy la tarea de Shorts no produce (cola ≥ 6). El largo «gentle gravity» de hoy no se ha subido.
+- Visitas engaged acumuladas ≈ 19,1 k (48 %). Horas vistas ≈ 142 h (casi todas de Shorts); **largos ≈ 5,8 h**, de ellas 4,65 h del recopilatorio.
+- Comentarios en la semana: 2 («Wow» en bolas apiladas; «GothamChess find you» en el arroz), los dos ya respondidos por la tarea diaria.
+
+### Shorts de esta semana (visitas acumuladas · % visto · subs)
+| Vídeo | Publicado | Visitas | % visto | Subs |
+|---|---|---|---|---|
+| Bolas apiladas «the top one flies 225 m» | 11-dic | **2.594** | 75 % | **6** |
+| Papel doblado 42 veces | 8-dic | 1.239 | 90 % | 2 |
+| Arroz en el tablero (2^n) | 12-dic | 1.164 (2 días) | — | — |
+| Hormiga de Langton | 6-dic | 1.137 | 70 % | 0 |
+| Agujas de Buffon (π) | 10-dic | 989 | 55 % | 2 |
+| Tarro que se duplica | 13-dic | 905 (1 día) | — | — |
+| Monty Hall ×10.000 | 9-dic | 616 | 59 % | 3 |
+| Prensa: chocolate, coco, hucha | 7-dic | 590 | 50 % | 1 |
+
+### Por formato (todo el canal, visitas medias acumuladas)
+| Formato | Vídeos | Visitas medias | % visto | Subs |
+|---|---|---|---|---|
+| Experimento físico contraintuitivo con escala numérica (dominós, π, braquistócrona, bolas apiladas) | 4 | **4.458** | 75–105 % | 15 |
+| Pendulum wave | 1 | 2.052 | 73 % | 0 |
+| Agujero negro + rebobinado | 1 | 1.831 | 113 % | 3 |
+| Carreras «pick your color» | 2 | 1.453 | 59–78 % | 3 |
+| Prensa hidráulica (distribución normal) | 5 | 1.165 (última 590) | 50–70 % | 3 |
+| Crecimiento exponencial (papel, arroz, tarro) | 3 | 1.103 (2 recientes) | 90 % | 2+ |
+| Hormiga de Langton / péndulo magnético | 2 | 1.102 | 63–70 % | 1 |
+| Probabilidad (Buffon, Monty Hall) | 2 | 803 | 55–59 % | 5 |
+| Doble rendija / demolición | 2 | 789 | 49–102 % | 2 |
+| Vídeos largos relajantes | 4 | 16 | 1–20 % | 0 |
+| Recopilatorio «12 Physics Simulations…» | 1 | 155 | 12,5 % (3:43) | 0 |
+
+- **Top 3:** 1) experimento físico + escala numérica (bolas apiladas confirma la fórmula: mejor Short de la semana y récord de suscriptores); 2) pendulum wave / agujero negro (visuales de física hipnóticos); 3) carreras «pick your color».
+- **Peores 3 de la semana:** prensa chocolate (590), Monty Hall (616), Buffon (989, 55 % visto). Las ideas de probabilidad atraen suscriptores pero no visitas.
+- **Hora:** no hay patrón; el mejor de la semana salió a las 10:59 UTC, el resto a las 08:03. Las visitas del canal bajan el 7–9-dic (lun–mié) sin relación con la hora.
+- **Títulos:** cifra concreta y exagerada + verbo de acción al principio + #physics. #math rinde ~1 k de media.
+
+### Recopilatorio vs relajantes (pendiente del 7-dic) → CONFIRMADO
+- Recopilatorio (11-dic): 155 visitas, 4,65 h, 3:43 de media en su primer día de datos. Relajantes (29-nov, 4, 7 y 9-dic): 21, 13, 13 y 19 visitas; 0,03–0,57 h cada uno. El recopilatorio da ~10× visitas y ~8× horas que los 4 relajantes juntos.
+- Propuesta a Francisco: pasar a 2 recopilatorios/dinámicos (mié y vie) + 1 relajante (lun). No se ha cambiado la tarea.
+
+### Monetización (requisitos en politicas.md, revisados el 1-dic)
+- Suscriptores 34/1.000 = **3,4 %**. Shorts 90 d ≈ 42,6 k/10 M = **0,43 %** (engaged ≈ 19 k/20 M = 0,1 % con la regla de feb-2027). Horas de largos ≈ 5,8/4.000 = **0,15 %** (0,07 % de 8.000).
+- Ritmo: +8 subs/semana → 1.000 en ~2,3 años; ~8 k visitas/semana. Con la cola atascada el canal no puede crecer: lo urgente es desbloquear la subida.
+
+### Comunidad
+- Respondidos hoy: 0 (los 2 de la semana ya tenían respuesta del canal). Spam retenido: 0. Ideas pedidas por la gente: ninguna nueva (ideas_publico.md vacío).
+
+### Cambios hechos
+- Sustituida la sección «PRIORIDADES VIGENTES» (arriba). Las tareas «2 Shorts al día (auto)» y «vídeo largo (lun y mié relajante, vie recopilatorio)» la leen antes de producir; no se ha modificado el texto de ninguna tarea programada (la tarea «1 Short cada 4 horas (auto)» que cita el análisis ya no existe).
+- Cambios: experimentos físicos con escala numérica al ~60 %; prensa a 1 cada 2 semanas; probabilidad abstracta y crecimiento exponencial limitados; lista de 12 escenas para el recopilatorio del 18-dic.
 
 ---
 
