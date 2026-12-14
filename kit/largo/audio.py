@@ -33,6 +33,8 @@ def note(f, instr, vel):
         parts = [(1, 1, 3.6), (2.0, 0.3, 2.2), (2.76, 0.18, 1.5), (5.4, 0.05, 0.6)]; L = 5.0
     elif instr == 'kalimba':
         parts = [(1, 1, 1.9), (2.0, 0.08, 0.5), (5.95, 0.10, 0.12), (8.9, 0.03, 0.05)]; L = 3.2
+    elif instr == 'harp':
+        parts = [(1, 1, 2.4), (2.0, 0.35, 1.3), (3.0, 0.14, 0.7), (4.0, 0.06, 0.4)]; L = 4.0
     elif instr == 'glass':
         parts = [(1, 1, 4.5), (2.0, 0.22, 3.0), (3.0, 0.07, 2.0)]; L = 6.0
     else:
@@ -42,7 +44,7 @@ def note(f, instr, vel):
     for r, a, d in parts:
         if f * r < 9000:
             y += a * np.sin(2 * np.pi * f * r * t) * np.exp(-t / d)
-    att = np.minimum(t / (0.09 if instr == 'glass' else 0.012), 1)
+    att = np.minimum(t / (0.09 if instr == 'glass' else (0.02 if instr == 'harp' else 0.012)), 1)
     rel = np.minimum((L - t) / 0.3, 1)
     return (y * att * rel * vel).astype(np.float32)
 
