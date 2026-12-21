@@ -1,23 +1,86 @@
 # Análisis semanal del canal Chaos Lab
 
-## ▶ PRIORIDADES VIGENTES PARA LA PRODUCCIÓN (análisis del 2026-12-14) — las tareas de Shorts y de vídeo largo deben seguirlas
+## ▶ PRIORIDADES VIGENTES PARA LA PRODUCCIÓN (análisis del 2026-12-21) — las tareas de Shorts y de vídeo largo deben seguirlas
 Sustituye a cualquier prioridad anterior. No cambian las «Normas de YouTube» de cada tarea, que siguen mandando.
 
-### ⚠ Situación de la cola (14-dic)
-- Windsor solo permite **1 subida al día**: la cola tiene 5 Shorts (coupled, slinky, birthday, anglerace, earthtunnel) y el largo «gentle gravity» espera fuera. Mientras siga así, la tarea de Shorts no crea nada (regla de cola ≥ 6) y cada largo de lun/mié/vie le quita el hueco a un Short. Decisión pendiente de Francisco (ver la sección del 14-dic). Cuando la producción se reanude, seguir estas prioridades.
-- 14-dic (con Francisco): cola reordenada por rendimiento esperado → earthtunnel, slinky, anglerace, coupled, birthday. Metricool no sirve como vía alternativa (no tiene YouTube conectado). Sin promoción de pago: todo el crecimiento debe ser orgánico. Pendiente de aprobación: largos solo mié (temático dinámico) y vie (recopilatorio), sin relajantes; Shorts a 1 al día mientras dure el límite.
+### ⚠ Situación de la cola (21-dic)
+- El límite es del plan de Windsor: **1 subida al día** (mensaje literal del 21-dic; el plan Basic permite hasta 100/día). En cola: coupled, birthday, orbitcannon, loop, kapitza. Con 5 en cola las tareas vuelven a producir; con 6 o más, no. Decisión pendiente de Francisco.
+- Francisco también sube vídeos a mano y **no están en registro.md**: dominós al espacio, a la Luna, al Sol, a cruzar el universo y al borde del universo; bola ×1000 y ×10.000; «What's inside the LAST box?»; «5 mm vs the SUN»; «Every Domino 1.5× Bigger» (9 min). Cuentan como ya hechos: no repetirlos.
 
 ### Shorts
-- **HACER MÁS (~60 %, nunca el mismo formato dos veces seguidas ni la misma mecánica):** experimento FÍSICO contraintuitivo + escala numérica que crece + pregunta antes de la revelación. Es, con diferencia, lo que más rinde: dominós 1,3× (7.052), clacs de π (4.442), braquistócrona (3.743) y **bolas apiladas «the top one flies 225 m»** (2.594 y 6 suscriptores, el que más suscriptores ha dado). Ideas nuevas en esa línea: bola que rebota en un tren de muelles/«cuántos rebotes para parar»; balancín/catapulta con masas ×10; cuerda que se enrolla en un poste (efecto cabrestante: 1 kg sujeta 1.000 kg con 5 vueltas); tiro horizontal vs caída libre «¿cuál llega antes?»; cadena que sale sola de un vaso (efecto Mould); péndulo con muelle que alterna rebote y balanceo; pelota en barril que gira cada vez más rápido; cuna de Newton con bolas cada vez más pesadas; colisión bola grande/pequeña «¿cuánto sube?» con 5, 10, 20 bolas.
-- **MANTENER (2–3 de cada 7):** pendulum wave y péndulos (2.052), agujero negro/espacio con «rewind» (1.831), carreras «pick your color» donde la física decide (1.416–1.489; la de rodadura se publica hoy). Crecimiento exponencial (papel 42 dobleces 1.239, arroz 1.164, tarro 905 en 1 día): sí, pero máximo 1 por semana y con un objeto físico grande al final, no solo un número.
-- **REDUCIR:** prensa hidráulica **máximo 1 cada 2 semanas** (la última, chocolate/coco/hucha, 590 visitas y 50 % visto). Probabilidad/estadística abstracta (Monty Hall 616, agujas de Buffon 989 con 55 % visto): solo si el resultado se ve físicamente y en los 2 primeros segundos; nada de gráficos de contadores. Nada de formatos decorativos sin pregunta (mosaico, visualizadores) ni conceptos que no se entienden en 2 s (doble rendija).
-- **NUEVOS:** al menos 25 % (2 de cada 7) formatos que no estén en registro.md.
-- **Títulos/gancho:** cifra concreta y desmesurada en el título («…the top one flies 225 m», «can 1 cm topple 2.5 m?», «count the clacks — the answer is π»); verbo de acción al inicio (Drop, Fold, Each…); #physics rinde más que #math y #satisfying. Montaje y pregunta visibles en el primer fotograma; 26–32 s; final que conecte con el principio. Sonido distinto en cada vídeo.
+- **HACER MÁS (~60 %, nunca el mismo formato dos veces seguidas ni la misma mecánica): «¿Cuántos X hacen falta para llegar a Y?»** Objeto cotidiano y pequeño + crecimiento o acumulación física visible + destino gigantesco (espacio, Luna, Sol, universo). Los dominós con destino cósmico son lo mejor del canal con diferencia (media 11.149 visitas; 123–129 % visto en los dos con datos).
+  - **Dominós: máximo 1 por semana en la producción automática**, y solo con un giro real (p. ej. la fila se bifurca, cambia el material o la gravedad, o hay un hueco que no puede saltar). Ya hay 6 Shorts de dominós, 5 de ellos en 4 días: otra copia con distinto destino es justo lo que la política de contenido repetitivo penaliza.
+  - Trasladar la fórmula a OTRAS mecánicas: engranajes en cadena (¿cuántos hasta que el último tarde más que la edad del universo en girar?); muelles o trampolines cada vez mayores que lanzan una bola hasta la órbita; palancas encadenadas (¿cuántas para levantar la Tierra con 1 kg?); poleas (¿cuántas para que un niño levante una ballena?); bolas de nieve que crecen rodando hasta el tamaño de una montaña; globos (¿cuántos para levantar una casa, un barco, una isla?); cuna de Newton con bolas cada vez mayores; espejos que rebotan un rayo hasta la Luna; imanes en cadena que aceleran una bola.
+- **MANTENER (2–3 de cada 7):** experimento físico contraintuitivo con escala numérica (voladizo 1.997, 81 % visto; cabrestante 1.760; bolas apiladas 2.642 y 8 suscriptores); multiplicadores de una bola (×1000: 8.223, 112 % visto; ×10.000: 1.751, así que no hacer otro igual subiendo solo la cifra); pendulum wave, agujero negro, carreras «pick your color».
+- **REDUCIR:** prensa hidráulica, máximo 1 cada 2 semanas; crecimiento exponencial abstracto (arroz, tarro, papel: ~1,1 k) y probabilidad, solo si el resultado es un objeto físico grande; formatos que necesitan leer para entenderse (muelle que flota: 846, 43 % visto con datos de 1 día).
+- **NUEVOS:** al menos 25 % (2 de cada 7) formatos que no estén en registro.md ni en la lista de vídeos subidos a mano.
+- **Títulos/gancho:** pregunta corta con UNA palabra enorme en mayúsculas («How many dominoes to hit the SUN? ☀️»), de unos 40–55 caracteres sin hashtags. Los títulos automáticos recientes (75–95 caracteres, dos frases, dos cifras) se quedan en 0,8–2,0 k. #physics.
+- **Duración:** probar **22–26 s** (los éxitos duran 22–26 s y pasan del 100 % visto; los automáticos recientes, 27–33 s y 43–81 %). Nada de actos 2 y 3 explicativos: una pregunta, una escalada, una respuesta.
+- Sonido distinto en cada vídeo.
 
 ### Vídeos largos
-- **Confirmado: el recopilatorio gana con mucha diferencia.** «12 Physics Simulations That Break Your Intuition…» (11-dic): 155 visitas, 4,65 h vistas en su 1.er día de datos, 3:43 de media; los 4 relajantes: 13–21 visitas y ≤ 0,6 h cada uno. El 80 % de las horas válidas del canal vienen del recopilatorio.
-- **Recopilatorio del viernes 18-dic:** otro «Best of» con experimentos distintos del 11-dic o variantes nuevas: 1) bolas apiladas (1→6 bolas), 2) papel doblado hasta la Luna, 3) arroz en el tablero, 4) tarro que se duplica, 5) carrera de rodadura aro/disco/bola, 6) péndulos acoplados, 7) muelle que flota, 8) paradoja del cumpleaños, 9) ángulos de lanzamiento, 10) túnel a través de la Tierra, 11) hormiga de Langton (otra regla), 12) clacs de π con variante nueva. Título con número + «Break Your Intuition / You Won't Believe» + 2–3 escenas; capítulos en la descripción.
-- Relajantes: mientras Francisco no decida, mantener, pero incluir 3+ escenas basadas en los Shorts de éxito y título con gancho.
+- **El recopilatorio sigue siendo la única fuente apreciable de horas:** 226 visitas y 8,9 h (75 % del total de largos); 147 de sus 192 visitas con datos llegan por «vídeos relacionados». El del 18-dic no se creó por la cola llena.
+- **Viernes 25-dic, recopilatorio «How Many … to Reach …?» / escalas imposibles:** 1) dominós con una variante nueva, 2) bola multiplicadora, 3) voladizo, 4) cabrestante, 5) bolas apiladas (1→6), 6) cuerda alrededor de la Tierra, 7) túnel a través de la Tierra, 8) ángulos de lanzamiento, 9) carrera de rodadura, 10) papel doblado, 11) clacs de π con variante, 12) muelle que flota. Título con número y 2–3 escenas; capítulos en la descripción.
+- **Relajantes (lun y mié):** 13–28 visitas cada uno. Mientras Francisco no decida, mantener, con 3+ escenas basadas en los Shorts de éxito.
+
+---
+
+## 2026-12-21 (lunes) — semana 4
+
+Datos: Windsor.ai (YouTube Analytics hasta el 18-dic; visitas acumuladas y suscriptores a hoy, desde la caché de Windsor). 54 vídeos públicos.
+
+### Cifras clave
+- Suscriptores: **80** (+46 en la semana; +8 la anterior).
+- Visitas: **120.629** sumando vídeos (el contador del canal marca 105.156, va con retraso) → **últimos 7 días ≈ 78,1 k** (42,6 k → 120,6 k; la semana anterior +8,4 k, ×9). 28 d = 90 d ≈ 120,6 k (canal nacido el 27-nov).
+- Analytics 12–18 dic: 32,4 k visitas, 14,9 k engaged, 132 h. Acumulado hasta el 18-dic: 34,1 k engaged (47 %) y 274 h, de ellas **11,7 h de largos**.
+- **Origen del salto:** los 5 Shorts de dominós subidos a mano por Francisco suman 55,7 k visitas, ~71 % de la semana; la bola ×1000/×10.000, otros 10,0 k. Los 7 Shorts automáticos de la semana suman 9,2 k (media 1.311).
+
+### Vídeos de esta semana (visitas acumuladas · % visto y subs hasta el 18-dic)
+| Vídeo | Vía | Publicado (UTC) | Visitas | % visto | Subs |
+|---|---|---|---|---|---|
+| Dominós al SOL (Part 3) | a mano | 19-dic 14:05 | **21.646** | — | — |
+| Dominós a la LUNA | a mano | 17-dic 19:30 | **12.215** | 129 % | 4 |
+| Dominós a cruzar el UNIVERSO (Part 4) | a mano | 20-dic 11:04 | **10.749** (1 día) | — | — |
+| Dominós al ESPACIO | a mano | 17-dic 00:34 | **8.848** | 123 % | 8 |
+| Bola ×1000 | a mano | 17-dic 23:34 | **8.223** | 112 % | 1 |
+| Dominós al BORDE del universo | a mano | 20-dic 22:55 | 2.285 (~11 h) | — | — |
+| Torre en voladizo | auto | 17-dic 08:03 | 1.997 | 81 % | 2 |
+| Efecto cabrestante | auto | 15-dic 08:03 | 1.760 | 67 % | 0 |
+| Bola ×10.000 | a mano | 19-dic 22:22 | 1.751 | — | — |
+| ¿Qué hay en la última caja? | a mano | 15-dic 18:20 | 1.386 | 58 % | 2 |
+| Túnel a través de la Tierra | auto | 16-dic 18:00 | 1.315 | 60 % | 0 |
+| Cuerda alrededor de la Tierra | auto | 19-dic 08:03 | 1.173 | — | — |
+| Carrera de rodadura | auto | 14-dic 18:00 | 1.115 | 63 % | 0 |
+| «Nocilla, Nutella or Hacendado cream» | a mano | 18-dic 09:02 | 1.031 | 49 % | 1 |
+| Ángulos de lanzamiento | auto | 20-dic 18:00 | 974 (1 día) | — | — |
+| Muelle que flota | auto | 18-dic 18:00 | 846 | 43 % | 0 |
+| «5 mm vs the SUN» (2:28) | a mano | 19-dic 22:22 | 141 | — | — |
+| «Every Domino 1.5× Bigger» (9:14) | a mano | 20-dic 23:00 | 101 (~11 h) | — | — |
+
+### Por formato (visitas medias, todo el canal)
+- **Top 3:** 1) dominós «How many … to hit/reach …?» (5 vídeos, 11.149; con el de 1,3×, 10.469); 2) bola multiplicadora (2 vídeos, 4.987, muy desigual: 8.223 y 1.751); 3) experimento contraintuitivo con escala numérica (π 4.450, braquistócrona 3.749, bolas apiladas 2.642, voladizo 1.997, cabrestante 1.760: media 2.920).
+- **Peores 3 (sin contar la tanda del 29-nov):** prensa chocolate/coco/hucha (594), Monty Hall (622), demolición (776). De la semana: muelle que flota (846).
+- **Hora:** sin patrón. Los dominós pasaron de 8 k publicados a las 00:34, 11:04, 14:05 y 19:30 UTC; pesa el formato, no la hora.
+- **¿Es por subir a mano?** No parece: otros subidos a mano rinden como los automáticos (última caja 1.386, crema 1.031, Monty Hall 622).
+- **Títulos:** pregunta corta + destino en mayúsculas gana con claridad a los títulos largos de dos frases.
+- **Cautela:** la comparación mezcla formato, título y duración, y los vídeos de los últimos 1–2 días aún están sumando.
+
+### Riesgos
+- Contenido repetitivo: 5 dominós en 4 días; «cross the UNIVERSE» y «EDGE of the universe» salieron con ~12 h de diferencia y son casi el mismo vídeo. Conviene espaciar y variar la mecánica.
+- «Nocilla, Nutella or Hacendado cream»: usa marcas reales y no encaja con el canal. No se ha tocado; que lo revise Francisco.
+
+### Monetización (requisitos en politicas.md, revisados el 1-dic)
+- Suscriptores 80/1.000 = **8,0 %**.
+- Shorts 90 d ≈ 120,1 k/10 M = **1,2 %** (engaged hasta el 18-dic ≈ 34 k/20 M = 0,17 % con la regla de feb-2027).
+- Horas de largos 11,7/4.000 = **0,29 %** (0,15 % de 8.000).
+- Ritmo: a +46 subs/semana, 1.000 en ~20 semanas (mayo de 2027), si se mantiene, con una sola semana buena como base. A 78 k visitas/semana salen ~1 M en 90 días, el 10 % de los 10 M y el 5 % de los 20 M: ninguna de las dos vías de visitas u horas está cerca.
+
+### Comunidad
+- Comentarios nuevos en la semana: 2 del público (emojis en voladizo y en bola ×1000), ya respondidos por la tarea diaria, y 4 del propio canal. Respondidos hoy: 0. Spam retenido: 0. Ideas pedidas por la gente: ninguna.
+
+### Cambios hechos
+- Sustituida la sección «PRIORIDADES VIGENTES» (arriba), que las tareas «2 Shorts al día (auto)» y «vídeo largo (lun y mié relajante, vie recopilatorio)» leen antes de producir. No se ha tocado el prompt de ninguna tarea: las tareas que cita el encargo («1 Short cada 4 horas», «recopilación larga semanal») ya no existen con ese nombre y sus sucesoras toman las prioridades de aquí.
+- Aviso: con 1 subida/día la cola vuelve a 6 tras cada tanda de 2 Shorts, así que el recopilatorio del viernes 25 puede quedarse otra vez sin crear.
 
 ---
 
