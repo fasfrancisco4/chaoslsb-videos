@@ -35,6 +35,10 @@ def note(f, instr, vel):
         parts = [(1, 1, 1.9), (2.0, 0.08, 0.5), (5.95, 0.10, 0.12), (8.9, 0.03, 0.05)]; L = 3.2
     elif instr == 'harp':
         parts = [(1, 1, 2.4), (2.0, 0.35, 1.3), (3.0, 0.14, 0.7), (4.0, 0.06, 0.4)]; L = 4.0
+    elif instr == 'celesta':
+        parts = [(1, 1, 1.7), (2.0, 0.10, 1.0), (4.0, 0.22, 0.7), (6.0, 0.05, 0.3)]; L = 3.6
+    elif instr == 'bowed':                       # soft swelling string/bowl tone
+        parts = [(1, 1, 2.6), (2.0, 0.30, 2.0), (3.0, 0.12, 1.4), (1.004, 0.6, 2.6)]; L = 6.0
     elif instr == 'glass':
         parts = [(1, 1, 4.5), (2.0, 0.22, 3.0), (3.0, 0.07, 2.0)]; L = 6.0
     else:
@@ -44,7 +48,7 @@ def note(f, instr, vel):
     for r, a, d in parts:
         if f * r < 9000:
             y += a * np.sin(2 * np.pi * f * r * t) * np.exp(-t / d)
-    att = np.minimum(t / (0.09 if instr == 'glass' else (0.02 if instr == 'harp' else 0.012)), 1)
+    att = np.minimum(t / (0.6 if instr == 'bowed' else 0.09 if instr == 'glass' else (0.02 if instr == 'harp' else 0.012)), 1)
     rel = np.minimum((L - t) / 0.3, 1)
     return (y * att * rel * vel).astype(np.float32)
 
@@ -106,6 +110,13 @@ for s in range(NS):
     print('scene', s, len(ev), 'events', flush=True)
 
 mix = mix[:TOT * SR]
+if _c.get('WIND'):                            # very soft filtered-noise breeze, swelling slowly
+    from scipy.signal import butter, sosfilt
+    nz = sosfilt(butter(2, [160, 620], 'band', fs=SR, output='sos'), rng.normal(0, 1, len(mix)).astype(np.float32))
+    tw = np.arange(len(mix)) / SR
+    nz *= 0.55 + 0.3 * np.sin(2 * np.pi * tw / 23) + 0.15 * np.sin(2 * np.pi * tw / 9.7 + 1)
+    nz *= np.minimum(1, tw / 6) * np.minimum(1, (tw[-1] - tw) / 8)
+    mix += (nz / nz.std() * _c['WIND']).astype(np.float32); del nz, tw
 # gentle soft clip then normalise to peak 0.8
 mix = np.tanh(mix * 1.2) / 1.2
 mix *= 0.8 / np.abs(mix).max()
