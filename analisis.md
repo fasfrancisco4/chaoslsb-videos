@@ -3,20 +3,16 @@
 ## ▶ PRIORIDADES VIGENTES PARA LA PRODUCCIÓN (análisis del 2026-12-21) — las tareas de Shorts y de vídeo largo deben seguirlas
 Sustituye a cualquier prioridad anterior. No cambian las «Normas de YouTube» de cada tarea, que siguen mandando.
 
-### ⚠ Situación de la cola (21-dic)
-- El límite es del plan de Windsor: **1 subida al día** (mensaje literal del 21-dic; el plan Basic permite hasta 100/día). En cola: coupled, birthday, orbitcannon, loop, kapitza. Con 5 en cola las tareas vuelven a producir; con 6 o más, no. Decisión pendiente de Francisco.
-- Francisco también sube vídeos a mano y **no están en registro.md**: dominós al espacio, a la Luna, al Sol, a cruzar el universo y al borde del universo; bola ×1000 y ×10.000; «What's inside the LAST box?»; «5 mm vs the SUN»; «Every Domino 1.5× Bigger» (9 min). Cuentan como ya hechos: no repetirlos.
+### ⚠ Situación de la cola (26-dic)
+- Windsor gratis: **1 subida al día**. Lunes, miércoles y viernes, el largo; el resto, un Short. Cola antigua cancelada por Francisco.
+- Francisco también sube vídeos a mano y **no están en registro.md**: dominós al espacio, a la Luna, al Sol, a cruzar el universo y al borde del universo; bola ×1000 y ×10.000; «What's inside the LAST box?»; «5 mm vs the SUN»; «Every Domino 1.5× Bigger» (9 min); y del 21 al 26-dic: cohete, Jenga, agujero negro, Andrómeda, torre más alta, 5 mm→2 m, árbol de Navidad, muro de cristal, 32.640 dominós (60 min) y 5 mm→10 m (madera, plaza, bidones). Cuentan como ya hechos: no repetirlos.
 
-### Shorts
-- **HACER MÁS (~60 %, nunca el mismo formato dos veces seguidas ni la misma mecánica): «¿Cuántos X hacen falta para llegar a Y?»** Objeto cotidiano y pequeño + crecimiento o acumulación física visible + destino gigantesco (espacio, Luna, Sol, universo). Los dominós con destino cósmico son lo mejor del canal con diferencia (media 11.149 visitas; 123–129 % visto en los dos con datos).
-  - **Dominós: máximo 1 por semana en la producción automática**, y solo con un giro real (p. ej. la fila se bifurca, cambia el material o la gravedad, o hay un hueco que no puede saltar). Ya hay 6 Shorts de dominós, 5 de ellos en 4 días: otra copia con distinto destino es justo lo que la política de contenido repetitivo penaliza.
-  - Trasladar la fórmula a OTRAS mecánicas: engranajes en cadena (¿cuántos hasta que el último tarde más que la edad del universo en girar?); muelles o trampolines cada vez mayores que lanzan una bola hasta la órbita; palancas encadenadas (¿cuántas para levantar la Tierra con 1 kg?); poleas (¿cuántas para que un niño levante una ballena?); bolas de nieve que crecen rodando hasta el tamaño de una montaña; globos (¿cuántos para levantar una casa, un barco, una isla?); cuna de Newton con bolas cada vez mayores; espejos que rebotan un rayo hasta la Luna; imanes en cadena que aceleran una bola.
-- **MANTENER (2–3 de cada 7):** experimento físico contraintuitivo con escala numérica (voladizo 1.997, 81 % visto; cabrestante 1.760; bolas apiladas 2.642 y 8 suscriptores); multiplicadores de una bola (×1000: 8.223, 112 % visto; ×10.000: 1.751, así que no hacer otro igual subiendo solo la cifra); pendulum wave, agujero negro, carreras «pick your color».
-- **REDUCIR:** prensa hidráulica, máximo 1 cada 2 semanas; crecimiento exponencial abstracto (arroz, tarro, papel: ~1,1 k) y probabilidad, solo si el resultado es un objeto físico grande; formatos que necesitan leer para entenderse (muelle que flota: 846, 43 % visto con datos de 1 día).
-- **NUEVOS:** al menos 25 % (2 de cada 7) formatos que no estén en registro.md ni en la lista de vídeos subidos a mano.
-- **Títulos/gancho:** pregunta corta con UNA palabra enorme en mayúsculas («How many dominoes to hit the SUN? ☀️»), de unos 40–55 caracteres sin hashtags. Los títulos automáticos recientes (75–95 caracteres, dos frases, dos cifras) se quedan en 0,8–2,0 k. #physics.
-- **Duración:** probar **22–26 s** (los éxitos duran 22–26 s y pasan del 100 % visto; los automáticos recientes, 27–33 s y 43–81 %). Nada de actos 2 y 3 explicativos: una pregunta, una escalada, una respuesta.
-- Sonido distinto en cada vídeo.
+### Shorts (DECISIÓN DE FRANCISCO, 26-dic-2026: prevalece sobre cualquier análisis automático; no cambiarla sin que él lo pida)
+- **Todos los Shorts automáticos son dominós hiperrealistas** con kit/domino3d (Blender), 1 al día los martes, jueves, sábados y domingos. Se anula el tope anterior de «dominós máximo 1 por semana» y la cuota de formatos nuevos.
+- **Siempre «How many dominoes…?»:** 10 Shorts, media 11.021 visitas. «1 Tiny Domino vs/launches a GIANT…»: 3 Shorts, media 2.140. No usar el segundo tipo.
+- **Mejor vídeo del canal: «5 mm domino vs 2 METERS» (22-dic):** 14 s, 28.499 visitas, 134 % visto, y es el estilo hiperrealista a escala humana. Le siguen el SOL 24.600, el UNIVERSO 14.279, la LUNA 12.743 y el ESPACIO 9.055 (22-24 s).
+- **Duración 12-15 s.** Los episodios cósmicos bajaron al publicarse varios en un día (agujero negro 4.053, borde del universo 3.780): no más de uno al día.
+- **Riesgo que hay que vigilar:** contenido repetitivo (monetización). Cada vídeo cambia material, escenario, objeto final, medida y colores. Si dos seguidos bajan de 1.500 visitas a los 3 días, decírselo a Francisco.
 
 ### Vídeos largos
 - **El recopilatorio sigue siendo la única fuente apreciable de horas:** 226 visitas y 8,9 h (75 % del total de largos); 147 de sus 192 visitas con datos llegan por «vídeos relacionados». El del 18-dic no se creó por la cola llena.

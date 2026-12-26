@@ -1,0 +1,24 @@
+# kit/domino3d: dominós hiperrealistas (Blender)
+    pip install --break-system-packages bpy numpy scipy pillow
+    python3 scene.py cfg.json OUT sim              # 2 s: nº de fichas, duración y caída de la última
+    python3 scene.py cfg.json OUT still 20,90,190,215,250,300   # ~10 s por fotograma
+    nohup python3 scene.py cfg.json OUT render > r.log 2>&1 &   # ~55 min con 2 CPU; reanudable (salta los hechos)
+    python3 make.py cfg.json OUT salida.mp4        # sonido, rótulos y 1080x1920 (~2 min)
+El render hace primero 1 de cada 4 fotogramas: a los ~14 min ya se puede revisar el movimiento entero.
+
+## Parámetros del json (los que faltan toman el valor por defecto)
+- h0_m, goal_m: tamaño inicial y meta en metros. ratio 1.5. La cantidad de fichas se calcula sola: la primera que llega o pasa de goal_m.
+- material: pine, oak, walnut, white (maderas), marble, black (mármol negro con vetas doradas), concrete.
+- hdri: apartment bridge city dawn esplanade forest hall lab lobby night park sky studio sunrise sunset venice warehouse workshop (CC0, Poly Haven vía @pmndrs/assets) o los de Blender con prefijo bl_ (bl_courtyard, bl_interior...). hdri_rot gira el fondo (grados), light la intensidad, exposure la exposición, sun añade sol.
+- prop: cans (latas), barrels (bidones), blocks (cubos); rows filas; prop_colors, prop_h, prop_mass.
+- floor: [[oscuro],[claro]] en RGB lineal; floor_rough brillo.
+- beat: segundos por ficha (0,40-0,50); t_start; tail: segundos tras tocar la última; gscale: gravedad (1,5 para fichas de 7 m, para que no caiga demasiado lenta).
+- line1, line2, endline, accent: rótulos. seed cambia vetas, colores y caída.
+
+## Lo aprendido
+- Duración total 12-15 s: con más de 20 fichas, bajar beat a 0,38-0,40.
+- Comprobar en «sim» que la última acaba cerca de 90° (si se queda por encima de 100° o por debajo de 75°, cambiar seed, prop_mass o rows).
+- Los fondos son de 512 px: quedan bien porque van desenfocados. Mirar un fotograma del principio y otro del final: el fondo cambia al girar la cámara.
+- bridge y hall dejan formas raras detrás; esplanade, workshop y warehouse quedan muy bien; venice da luz azul.
+- Primer vídeo completo (26-dic): 320 fotogramas, 61 min de render a 540x960 y 10 muestras; ampliado a 1080x1920 se ve bien.
+- YouTube pide marcar «contenido alterado o sintético» si parece real, y Windsor no tiene esa opción: la descripción debe decir siempre «3D computer simulation (CGI), not real footage.»

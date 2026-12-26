@@ -10,3 +10,4 @@ kit/clacks/*.wav
 kit/clacks/*.png
 kit/clacks/timeline.json
 kit/clacks/__pycache__/
+kit/domino3d/__pycache__/
