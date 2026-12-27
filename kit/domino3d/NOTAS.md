@@ -22,3 +22,6 @@ El render hace primero 1 de cada 4 fotogramas: a los ~14 min ya se puede revisar
 - bridge y hall dejan formas raras detrás; esplanade, workshop y warehouse quedan muy bien; venice da luz azul.
 - Primer vídeo completo (26-dic): 320 fotogramas, 61 min de render a 540x960 y 10 muestras; ampliado a 1080x1920 se ve bien.
 - YouTube pide marcar «contenido alterado o sintético» si parece real, y Windsor no tiene esa opción: la descripción debe decir siempre «3D computer simulation (CGI), not real footage.»
+- 27-dic (latas, nogal, warehouse): 4 mm → 13,3 m, 21 fichas, beat 0,39, gscale 1,7, seed 5 → la última acaba a ~94°. 317 fotogramas en ~60 min (~11 s/fotograma a 540x960, 10 muestras). Los stills de prueba tardan 8-14 s. Hay que lanzar el render antes de las 07:25 para llegar a la cola de las 08:55.
+- make.py admite ahora "swell": [f0, f1] (subida grave antes del golpe) y "chord": [frecuencias] (acorde tras el golpe), para variar el sonido entre vídeos; "room"/"wet" cambian la sala.
+- Probar el audio sin esperar al render: sed -n '1,/wavfile.write/p' make.py > aud.py; python3 aud.py cfg OUT x

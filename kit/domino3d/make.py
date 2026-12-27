@@ -45,6 +45,15 @@ hit = next((i for i in range(f0, len(la)) if la[i] > 1.25 and w[i] < .6 * w[f0:]
 t = np.arange(int(2.6 * SR)) / SR; ph = 2 * np.pi * np.cumsum(34 + 60 * np.exp(-t * 9)) / SR
 add(hit, np.sin(ph) * np.exp(-t * 2.2) * 1.0 + lp(rg.normal(size=len(t)), 260) * np.exp(-t * 4) * 2.2 + bp(rg.normal(size=len(t)), 300, 2500) * np.exp(-t * 14) * .5, 1.0)
 add(hit, knock(H), .9)
+# opcional: subida grave antes del golpe y acorde tras él (cambia el diseño de sonido en cada vídeo)
+if C.get('swell'):
+    d0 = max(.5, hit - st[max(0, N - 5)]); t = np.arange(int(d0 * SR)) / SR; u = t / d0
+    add(hit - d0, np.sin(2 * np.pi * np.cumsum(C['swell'][0] + (C['swell'][1] - C['swell'][0]) * u ** 2) / SR) * u ** 3 * .35 + bp(rg.normal(size=len(t)), 200, 1800) * u ** 4 * .12, 1.)
+if C.get('chord'):
+    t = np.arange(int(3.2 * SR)) / SR; envc = (1 - np.exp(-t * 25)) * np.exp(-t * .9)
+    for k, fq in enumerate(C['chord']):
+        y = sum(np.sin(2 * np.pi * fq * m_ * t * (1 + .0007 * m_ * m_) + rg.uniform(0, 6)) * np.exp(-t * (.6 + m_ * .5)) / m_ for m_ in (1, 2, 3, 4))
+        add(hit + .12 + .05 * k, y * envc, .16, -.4 + .8 * k / max(1, len(C['chord']) - 1))
 # sala
 room = C.get('room', 1.6); t = np.arange(int(room * SR)) / SR
 wet = np.stack([fftconvolve(L[:, c], bp(rg.normal(size=len(t)), 160, 5200) * np.exp(-t * 6.9 / room))[:len(L)] for c in (0, 1)], 1); wet *= .30 * np.sqrt((L ** 2).mean() / ((wet ** 2).mean() + 1e-12)) * C.get('wet', 1.3)
