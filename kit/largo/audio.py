@@ -39,6 +39,8 @@ def note(f, instr, vel):
         parts = [(1, 1, 1.7), (2.0, 0.10, 1.0), (4.0, 0.22, 0.7), (6.0, 0.05, 0.3)]; L = 3.6
     elif instr == 'bowed':                       # soft swelling string/bowl tone
         parts = [(1, 1, 2.6), (2.0, 0.30, 2.0), (3.0, 0.12, 1.4), (1.004, 0.6, 2.6)]; L = 6.0
+    elif instr == 'vibes':                       # soft vibraphone with slow tremolo
+        parts = [(1, 1, 2.8), (4.0, 0.22, 0.9), (10.0, 0.04, 0.25)]; L = 4.5
     elif instr == 'glass':
         parts = [(1, 1, 4.5), (2.0, 0.22, 3.0), (3.0, 0.07, 2.0)]; L = 6.0
     else:
@@ -48,6 +50,8 @@ def note(f, instr, vel):
     for r, a, d in parts:
         if f * r < 9000:
             y += a * np.sin(2 * np.pi * f * r * t) * np.exp(-t / d)
+    if instr == 'vibes':
+        y *= 0.8 + 0.2 * np.sin(2 * np.pi * 4.6 * t)
     att = np.minimum(t / (0.6 if instr == 'bowed' else 0.09 if instr == 'glass' else (0.02 if instr == 'harp' else 0.012)), 1)
     rel = np.minimum((L - t) / 0.3, 1)
     return (y * att * rel * vel).astype(np.float32)
