@@ -1,25 +1,86 @@
 # Análisis semanal del canal Chaos Lab
 
-## ▶ PRIORIDADES VIGENTES PARA LA PRODUCCIÓN (análisis del 2026-12-21) — las tareas de Shorts y de vídeo largo deben seguirlas
+## ▶ PRIORIDADES VIGENTES PARA LA PRODUCCIÓN (análisis del 2026-12-28) — las tareas de Shorts y de vídeo largo deben seguirlas
 Sustituye a cualquier prioridad anterior. No cambian las «Normas de YouTube» de cada tarea, que siguen mandando.
 
-### ⚠ Situación de la cola (26-dic)
-- Windsor gratis: **1 subida al día**. Lunes, miércoles y viernes, el largo; el resto, un Short. Cola antigua cancelada por Francisco.
-- Francisco también sube vídeos a mano y **no están en registro.md**: dominós al espacio, a la Luna, al Sol, a cruzar el universo y al borde del universo; bola ×1000 y ×10.000; «What's inside the LAST box?»; «5 mm vs the SUN»; «Every Domino 1.5× Bigger» (9 min); y del 21 al 26-dic: cohete, Jenga, agujero negro, Andrómeda, torre más alta, 5 mm→2 m, árbol de Navidad, muro de cristal, 32.640 dominós (60 min) y 5 mm→10 m (madera, plaza, bidones). Cuentan como ya hechos: no repetirlos.
+### Situación
+- Windsor gratis: **1 subida al día** y solo **30 días de historial** de datos. Lunes, miércoles y viernes, el largo; martes, jueves, sábado y domingo, un Short de dominós (decisión de Francisco, 26-dic).
+- Francisco también sube vídeos a mano que **no están en registro.md** y cuentan como ya hechos (no repetirlos): dominós al espacio, Luna, Sol, cruzar el universo, borde del universo, agujero negro, Andrómeda, torre más alta, muro de cristal; 5 mm→2 m y 5 mm→10 m; Jenga, cohete, árbol de Navidad; bola ×1000 y ×10.000; «última caja»; «5 mm vs the SUN» (2:28); «Every Domino 1.5× Bigger» (9 min); 32.640 dominós (60 min).
 
-### Shorts (DECISIÓN DE FRANCISCO, 26-dic-2026: prevalece sobre cualquier análisis automático; no cambiarla sin que él lo pida)
-- **Todos los Shorts automáticos son dominós hiperrealistas** con kit/domino3d (Blender), 1 al día los martes, jueves, sábados y domingos. Se anula el tope anterior de «dominós máximo 1 por semana» y la cuota de formatos nuevos.
-- **Siempre «How many dominoes…?»:** 10 Shorts, media 11.021 visitas. «1 Tiny Domino vs/launches a GIANT…»: 3 Shorts, media 2.140. No usar el segundo tipo.
-- **Mejor vídeo del canal: «5 mm domino vs 2 METERS» (22-dic):** 14 s, 28.499 visitas, 134 % visto, y es el estilo hiperrealista a escala humana. Le siguen el SOL 24.600, el UNIVERSO 14.279, la LUNA 12.743 y el ESPACIO 9.055 (22-24 s).
-- **Duración 12-15 s.** Los episodios cósmicos bajaron al publicarse varios en un día (agujero negro 4.053, borde del universo 3.780): no más de uno al día.
-- **Riesgo que hay que vigilar:** contenido repetitivo (monetización). Cada vídeo cambia material, escenario, objeto final, medida y colores. Si dos seguidos bajan de 1.500 visitas a los 3 días, decírselo a Francisco.
+### Shorts de dominó (solo dominós: DECISIÓN DE FRANCISCO, 26-dic-2026; no cambiarla sin que él lo pida)
+- **SOLO el tipo «How many dominoes…?»**: 12 Shorts, media **13.175** visitas. **No hacer «1 tiny domino vs/launches a GIANT…»**: 3 Shorts, media 2.349 (Jenga 3.394, cohete 2.338, árbol 1.316). La torre de latas que ya está en cola sale igualmente; no hacer más de ese tipo.
+- **~60 %: escala humana «5 mm domino vs <N> METERS: how many does it take?»** con un objetivo final genérico (sin marcas ni lugares reales): 2 m 33.224 (132 % visto), 10 m 29.174 (116 %), 7 m (automático, Blender) 6.083 en su primer día. Medidas pendientes: 25 m, 50 m, 100 m, 300 m, 1 km; objetivos: torre de hierro genérica de 330 m, rascacielos, presa, estadio, montaña. Nunca dos seguidos con la misma medida o escenario.
+- **~40 %: destinos cósmicos/extremos «How many dominoes to hit/reach the <DESTINO>?»**: SOL 27.152, cruzar el UNIVERSO 14.778, LUNA 13.012, ESPACIO 9.217, ANDRÓMEDA 8.912. Pendientes: MARTE, JÚPITER, SATURNO, la estrella más grande, el agujero negro más grande, el centro de la galaxia, la Fosa de las Marianas, el Everest. Alternar escala humana y cósmica: nunca el mismo subtipo tres veces seguidas.
+- **Reducir** hitos intermedios poco llamativos («the TALLEST tower» 1.804).
+- **Descubrir (≥ 1 de cada 4 Shorts):** un giro nuevo dentro de los dominós: espiral o escalera, fichas de hielo/cristal/oro/piedra, ficha que casi no cae a cámara lenta, cuenta atrás «guess the number» antes de la cifra, o lo que pida la gente en comentarios.
+- **Duración:** 13–16 s en escala humana (los dos mejores, 14 y 16 s, se ven >115 %: se repiten); hasta 22 s los cósmicos.
+- **Títulos:** «5 mm domino vs <N> METERS: how many does it take? 😳 #shorts #physics» y «How many dominoes to hit the <DESTINO>? <emoji> #shorts #physics». Una sola palabra enorme en mayúsculas.
+- **Riesgo:** contenido repetitivo. Cambiar en cada vídeo material, escenario, objeto final, medida, colores y sonido. Si dos seguidos bajan de 1.500 visitas a los 3 días, decírselo a Francisco.
 
 ### Vídeos largos
-- **El recopilatorio sigue siendo la única fuente apreciable de horas:** 226 visitas y 8,9 h (75 % del total de largos); 147 de sus 192 visitas con datos llegan por «vídeos relacionados». El del 18-dic no se creó por la cola llena.
-- **Viernes 25-dic, recopilatorio «How Many … to Reach …?» / escalas imposibles:** 1) dominós con una variante nueva, 2) bola multiplicadora, 3) voladizo, 4) cabrestante, 5) bolas apiladas (1→6), 6) cuerda alrededor de la Tierra, 7) túnel a través de la Tierra, 8) ángulos de lanzamiento, 9) carrera de rodadura, 10) papel doblado, 11) clacs de π con variante, 12) muelle que flota. Título con número y 2–3 escenas; capítulos en la descripción.
-- **Relajantes (lun y mié):** 13–28 visitas cada uno. Mientras Francisco no decida, mantener, con 3+ escenas basadas en los Shorts de éxito.
+- **Los largos de dominós son los que más horas dan por visita**: «Every Domino 1.5× Bigger» (9:14) 10,9 h con 309 visitas; «5 mm vs the SUN» (2:28) 6,6 h; el recopilatorio «12 Physics Simulations…» 13,2 h. Los relajantes siguen muertos: 13–29 visitas y 0–2,3 h cada uno («longest night» 23 visitas, 0,0 h).
+- **Recopilatorio del viernes 1-ene:** centrado en dominós ×1,5 re-renderizados en horizontal con destinos que NO estén en Shorts recientes (p. ej. de un grano de arena a MARTE, a JÚPITER, a SATURNO, a la estrella más grande; escala humana 25 m→1 km), 10–14 tramos con tarjeta numerada, más 2–3 éxitos no dominó (π clacks, bolas apiladas, bola multiplicadora con variante). Título con número y pregunta («How Many Dominoes to Reach…? 12 Impossible Chain Reactions»); capítulos en la descripción.
+- **Relajantes (lun y mié):** mientras Francisco no decida, que al menos 3 de sus escenas sean de dominós ×1,5 o de escalas imposibles (como «impossible scales» del 28-dic), y título con «Dominoes» en primer plano.
 
 ---
+
+## 2026-12-28 (lunes) — semana 5
+
+Datos: Windsor.ai (YouTube Analytics hasta el 25-dic; visitas acumuladas y suscriptores a hoy). 72 vídeos públicos. Windsor gratis solo da 30 días de historial (desde el 29-nov): las cifras «90 d» son en realidad todo el canal.
+
+### Cifras clave
+- Suscriptores: **124** (+44 en la semana; +46 la anterior).
+- Visitas: **239.111** sumando vídeos (el contador del canal marca 237.098) → **últimos 7 días ≈ 118,5 k** (120,6 k → 239,1 k; la semana anterior +78 k). 28 d ≈ 90 d ≈ 239 k.
+- Analytics 19–25 dic: 134,1 k visitas, 59,3 k engaged (44 %), 467 h. Últimos 30 días: 203,7 k visitas, 92,2 k engaged, 734 h, de ellas **~35 h de largos**.
+- Día récord: 23-dic, 36,8 k visitas. Desde el 24-dic baja (11,3 k y 9,4 k), con menos vídeos nuevos (1 al día).
+
+### Vídeos de esta semana (visitas acumuladas · % visto y subs hasta el 25-dic)
+| Vídeo | Vía | Publicado (UTC) | Visitas | % visto | Subs |
+|---|---|---|---|---|---|
+| 5 mm domino vs 2 METERS (14 s) | a mano | 22-dic 22:28 | **33.224** | 132 % | 7 |
+| 5 mm domino vs 10 METERS (16 s) | a mano | 25-dic 15:07 | **29.174** | 116 % | 5 |
+| Dominós al SOL (Part 3) | a mano | 19-dic 14:05 | 27.152 | 128 % | 15 |
+| Dominós a ANDRÓMEDA (Part 6) | a mano | 22-dic 06:01 | 8.912 | 105 % | 2 |
+| Dominós contra muro de cristal (14 s) | a mano | 23-dic 09:05 | 6.433 | 132 % | 3 |
+| 5 mm → 7 METERS (Blender, auto) | auto | 27-dic 08:04 | **6.083** (1 día) | — | — |
+| Dominós a un AGUJERO NEGRO (Part 5) | a mano | 22-dic 00:01 | 4.431 | 115 % | 1 |
+| 1 Tiny Domino vs Jenga | a mano | 21-dic 12:48 | 3.394 | 92 % | 2 |
+| 1 Tiny Domino Launches a Rocket | a mano | 21-dic 16:55 | 2.338 | 124 % | 2 |
+| Globos para levantar una casa | auto | 22-dic 18:02 | 2.311 | 89 % | 2 |
+| Dominós a la torre más alta | a mano | 22-dic 20:01 | 1.804 | 115 % | 1 |
+| 1 Tiny Domino vs árbol de Navidad (12 s) | a mano | 23-dic 15:00 | 1.316 | 140 % | 0 |
+| Engranajes que sobreviven al universo | auto | 22-dic 08:03 | 1.199 | 96 % | 0 |
+| Péndulos acoplados | auto | 23-dic 18:00 | 1.050 | 93 % | 1 |
+| Palanca para levantar la Tierra | auto | 26-dic 08:03 | 1.023 | — | — |
+| Bola de nieve-montaña | auto | 24-dic 08:03 | 782 | 58 % | 0 |
+| Paradoja del cumpleaños | auto | 25-dic 18:00 | 197 | 41 % | 0 |
+| Largo «longest night» (relajante, 25 min) | auto | 21-dic 08:09 | 23 | 0,9 % | 0 |
+| Largo 32.640 dominós (60 min) | a mano | 23-dic 15:49 | 92 | 2,9 % (1,9 h) | 0 |
+| Largo «impossible scales» (24 min) | auto | 28-dic 08:04 | 4 (horas) | — | — |
+
+### Por formato (visitas medias, todo el canal)
+- **Top 3:** 1) dominós a escala humana «5 mm vs N METERS» (3 vídeos, **22.827**; 116–132 % visto); 2) dominós a destinos cósmicos «How many dominoes to hit/reach…» (7, **11.626**; 84–131 %, 39 subs entre todos); 3) bola multiplicadora ×1000/×10.000 (2, 5.205).
+- **Peores 3 (Shorts de la semana):** paradoja del cumpleaños (197, 41 %), bola de nieve (782, 58 %) y palanca (1.023). Los experimentos de física no dominó se quedan en ~1–2 k (media semanal 1.223). Fuera de los Shorts, los **relajantes largos** siguen en 13–29 visitas.
+- «1 tiny domino vs GIANT…»: media 2.349, cinco veces menos que «How many dominoes…?», aunque retiene bien (92–140 %): el problema es la distribución, no la retención.
+- **Hora:** sin patrón. Los grandes salieron a las 22:28, 15:07, 14:05 y 06:01 UTC; el automático de las 08:04 hizo 6 k en un día.
+- **Títulos:** «5 mm domino vs <N> METERS: how many does it take? 😳» es la mejor fórmula del canal; le sigue «How many dominoes to hit the <DESTINO>?». Más cortos = más % visto (14–16 s > 20–24 s).
+- **Largos:** los de dominós dan horas: «Every Domino 1.5× Bigger» 10,9 h, «5 mm vs the SUN» 6,6 h, 60 min de dominós 1,9 h; recopilatorio 13,2 h. Los 6 relajantes suman ~3,7 h en total.
+
+### Monetización (requisitos en politicas.md, revisados el 1-dic; la próxima revisión es el 1-ene)
+- Suscriptores 124/1.000 = **12,4 %**.
+- Shorts 90 d ≈ 239 k/10 M = **2,4 %** (engaged ≈ 92 k/20 M = **0,46 %** con la regla de feb-2027).
+- Horas de largos ≈ 35/4.000 = **0,9 %** (0,44 % de 8.000).
+- Ritmo: a +44 subs/semana, 1.000 en ~20 semanas (mediados de mayo de 2027). A ~118 k visitas/semana salen ~1,5 M en 90 días (15 % de 10 M; 7,7 % de 20 M). Ninguna vía de visitas u horas está cerca; la de suscriptores sí es alcanzable en 2027.
+
+### Comunidad
+- Comentarios de la semana: 3 del público («What», «Question to tell you 🤔», emojis), ya respondidos por la tarea diaria, y 6 del propio canal. Respondidos hoy: 0. Spam retenido: 0. Ideas del público: ninguna nueva (el canal anunció en un comentario la Torre Eiffel como siguiente: hacerlo como torre de hierro genérica, sin el monumento real).
+
+### Cambios hechos
+- Sustituida la sección «PRIORIDADES VIGENTES» (arriba): solo «How many dominoes…?», 60 % escala humana / 40 % cósmico, nada de «1 tiny domino vs…», 13–16 s, ≥25 % de giros nuevos dentro de los dominós; recopilatorio del 1-ene centrado en dominós.
+- **Intento de actualizar el prompt de la tarea «1 Short de dominó»: bloqueado** (una ejecución programada no puede cambiar tareas sin aprobación de Francisco). Ese prompt aún dice «Alterna los dos tipos», por eso salió la torre de latas. Cambio propuesto en propuestas/2026-12-28_prompt_short_domino.md, para que Francisco lo apruebe.
+
+---
+
 
 ## 2026-12-21 (lunes) — semana 4
 
