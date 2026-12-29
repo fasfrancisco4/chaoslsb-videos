@@ -6,6 +6,7 @@ from scipy.signal import butter, sosfilt, fftconvolve
 from scipy.io import wavfile
 C = json.load(open(sys.argv[1])); OUT = sys.argv[2]; DST = sys.argv[3]
 E = json.load(open(f'{OUT}/events.json')); FPS = E['fps']; NF = E['nf']; N = E['N']; h = E['h']; st = E['start']; TL = st[-1]; H = E['H']
+NFR = NF; NF += int(round(C.get('hold', 0) * FPS))   # hold: congela el último fotograma (s) para que se vea el rótulo final
 rg = np.random.default_rng(C.get('seed', 1)); SR = 48000; n = int(NF / FPS * SR); L = np.zeros((n + SR * 3, 2))
 def bp(x, lo, hi): return sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), x)
 def lp(x, f): return sosfilt(butter(2, f, 'low', fs=SR, output='sos'), x)
@@ -91,7 +92,7 @@ p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt
 from PIL import ImageFilter
 grain = [rg.normal(0, 1.6, (H0, W0, 1)).astype(np.float32) for _ in range(6)]
 for f in range(1, NF + 1):
-    T = (f - 1) / FPS; im = Image.open(f'{OUT}/f_{f:04d}.png').convert('RGB').resize((W0, H0), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2.2, 70, 2))
+    T = (f - 1) / FPS; im = Image.open(f'{OUT}/f_{min(f, NFR):04d}.png').convert('RGB').resize((W0, H0), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2.2, 70, 2))
     im = Image.fromarray(np.clip(np.asarray(im, np.float32) + grain[f % 6], 0, 255).astype(np.uint8))
     k = sum(1 for s in st if T >= s); a = 1 - min(max((T - (TL + .9)) / .3, 0), 1)
     if a > 0: o = fade(head(k), a); im.paste(o, (0, 0), o)

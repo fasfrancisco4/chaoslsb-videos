@@ -24,6 +24,7 @@ El render hace primero 1 de cada 4 fotogramas: a los ~14 min ya se puede revisar
 - YouTube pide marcar «contenido alterado o sintético» si parece real, y Windsor no tiene esa opción: la descripción debe decir siempre «3D computer simulation (CGI), not real footage.»
 - 27-dic (latas, nogal, warehouse): 4 mm → 13,3 m, 21 fichas, beat 0,39, gscale 1,7, seed 5 → la última acaba a ~94°. 317 fotogramas en ~60 min (~11 s/fotograma a 540x960, 10 muestras). Los stills de prueba tardan 8-14 s. Hay que lanzar el render antes de las 07:25 para llegar a la cola de las 08:55.
 - make.py admite ahora "swell": [f0, f1] (subida grave antes del golpe) y "chord": [frecuencias] (acorde tras el golpe), para variar el sonido entre vídeos; "room"/"wet" cambian la sala.
+- Si el rótulo final no sale (make.py imprime «final» > duración), "hold": s congela el último fotograma; mejor subir "tail" a ~5,5 antes del render.
 - Probar el audio sin esperar al render: sed -n '1,/wavfile.write/p' make.py > aud.py; python3 aud.py cfg OUT x
 - 29-dic (mármol negro, forest, bloques): 5 mm → 37 m, 23 fichas, beat 0,38, gscale 2,0. Con "blocks" la última se quedaba a ~62°: con prop_h 0,4 y prop_mass 0,3 acaba a ~95° (prop_h es lo que más influye). Stills a ~5 s con 10 muestras; render con samples 16 ≈ 7-8 s/fotograma (325 fotogramas ≈ 42 min).
 - El HDRI «sunset» es una plaza real reconocible (Venecia): NO usarlo (norma de lugares reales). forest queda muy bien y genérico.
