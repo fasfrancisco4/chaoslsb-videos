@@ -33,8 +33,8 @@ air = bp(rg.normal(size=n), 90, 700) * env ** 2; L[:n, 0] += air * .5; L[:n, 1] 
 # objetos
 kind = E['prop']; pv = np.array(E['pv']); dv = np.abs(np.diff(pv, axis=0)); last = np.full(pv.shape[1], -99)
 def clank(v):
-    base = {'cans': rg.uniform(900, 2100), 'barrels': rg.uniform(170, 420), 'blocks': rg.uniform(280, 700)}[kind]; dk = {'cans': 16, 'barrels': 7, 'blocks': 30}[kind]
-    t = np.arange(int(SR * 6 / dk)) / SR; q = [1, 1.51, 2.32, 3.13, 4.4] if kind != 'blocks' else [1, 2.4, 3.9]
+    base = {'cans': rg.uniform(900, 2100), 'barrels': rg.uniform(170, 420), 'blocks': rg.uniform(280, 700), 'wall': rg.uniform(380, 900)}[kind]; dk = {'cans': 16, 'barrels': 7, 'blocks': 30, 'wall': 38}[kind]
+    t = np.arange(int(SR * 6 / dk)) / SR; q = [1, 1.51, 2.32, 3.13, 4.4] if kind not in ('blocks', 'wall') else [1, 2.4, 3.9]
     return sum(np.sin(2 * np.pi * base * r * t + rg.uniform(0, 6)) * np.exp(-t * dk * (1 + .5 * k)) for k, r in enumerate(q)) * .22 + bp(rg.normal(size=len(t)), base, base * 5) * np.exp(-t * 90) * .8
 if len(dv):
     ref = np.percentile(dv[dv > 0], 97) + 1e-9

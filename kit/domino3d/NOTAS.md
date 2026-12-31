@@ -30,3 +30,6 @@ El render hace primero 1 de cada 4 fotogramas: a los ~14 min ya se puede revisar
 - El HDRI «sunset» es una plaza real reconocible (Venecia): NO usarlo (norma de lugares reales). forest queda muy bien y genérico.
 - Lanzar el render con setsid nohup ... < /dev/null & disown: con nohup a secas el tiempo límite del comando lo mata (es reanudable).
 - Ojo: comprobar json.dump(c, open(p, 'w')) al editar configs; si falla, el render sale con el config viejo.
+- 31-dic (muro de ladrillos, roble, park): nuevo prop "wall" = muro de ladrillo a tresbolillo de canto a la cadena (rows filas, cols ladrillos por fila, brick_t grosor/altura de la última ficha; prop_rough para ladrillo mate). 3 mm → 10 m, 21 fichas, beat 0,39, gscale 1,7, prop_h 0,72, prop_mass 0,25, seed 3 → la última atraviesa el muro y acaba a 90°. El muro se ve entero hacia el fotograma ~222 y cae en ~1 s.
+- «workshop» es otra nave con grúa amarilla, casi igual que warehouse: no sirve para variar. «park» (exterior, césped y cielo) va bien con hdri_rot 20 + sun 3 + exposure 0,15 + light 0,8; sin sol queda todo azul y a contraluz con hdri_rot 200.
+- Render 31-dic: samples 14, ~9 s/fotograma (331 fotogramas ≈ 50 min). Lanzado a las 07:18.

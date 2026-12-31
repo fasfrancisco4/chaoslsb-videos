@@ -57,10 +57,22 @@ PROP = C.get('prop', 'cans'); rows = C.get('rows', 6)
 ph = C.get('prop_h', 0.72) * H                        # altura total de la pirámide
 ch = ph / rows; cr = ch * (0.36 if PROP != 'blocks' else 0.5)
 px0 = piv[-1] + C.get('prop_gap', 0.16) * H
-bodies = []                                           # (x,y,z,fila)
-for r in range(rows):
-    for k in range(rows - r):
-        bodies.append((px0 + cr + (r + 2 * k) * cr * 1.015, 0, (r + .5) * ch, r))
+bodies = []                                           # (x,y,z,fila,sx,sy,sz)
+if PROP == 'wall':                                    # muro de ladrillos a tresbolillo, de canto a la cadena
+    bt = C.get('brick_t', .085) * H; bl = 2.05 * ch; ncol = C.get('cols', 4); gp = .012 * ch
+    for r in range(rows):
+        off = 0 if r % 2 == 0 else .5
+        ks = range(ncol + (1 if off else 0))
+        for k in ks:
+            y0 = (k - off - (ncol - 1) / 2) * (bl + gp); w_ = bl
+            lo_, hi_ = -(ncol / 2) * (bl + gp) + gp / 2, (ncol / 2) * (bl + gp) - gp / 2
+            a_, b_ = max(y0 - bl / 2, lo_), min(y0 + bl / 2, hi_)
+            if b_ - a_ < .3 * bl: continue
+            bodies.append((px0 + bt / 2, (a_ + b_) / 2, (r + .5) * ch, r, bt, b_ - a_ - gp, ch * .985))
+else:
+    for r in range(rows):
+        for k in range(rows - r):
+            bodies.append((px0 + cr + (r + 2 * k) * cr * 1.015, 0, (r + .5) * ch, r, 2 * cr, 2 * cr, ch))
 ctr_last = lambda a: (piv[-1] + (H / 2) * math.sin(a) - (TH * H / 2) * math.cos(a), (H / 2) * math.cos(a) + (TH * H / 2) * math.sin(a))
 G = 9.81
 def simulate():
@@ -83,12 +95,12 @@ def simulate():
     b.kinematic = True; b.keyframe_insert('kinematic', frame=1); b.keyframe_insert('kinematic', frame=K)
     b.kinematic = False; b.keyframe_insert('kinematic', frame=K + 1)
     cs = []
-    for (bx, by, bz, r) in bodies:
-        if PROP == 'blocks': o = box('c', 2 * cr, 2 * cr, ch)
+    for (bx, by, bz, r, sx_, sy_, sz_) in bodies:
+        if PROP in ('blocks', 'wall'): o = box('c', sx_, sy_, sz_)
         else:
             bpy.ops.mesh.primitive_cylinder_add(radius=cr, depth=ch, vertices=24); o = bpy.context.object
         o.location = (bx, by, bz)
-        bb = rb(o, 'ACTIVE', C.get('prop_mass', .6), 'BOX' if PROP == 'blocks' else 'CYLINDER', .5, .15)
+        bb = rb(o, 'ACTIVE', C.get('prop_mass', .6), 'BOX' if PROP in ('blocks', 'wall') else 'CYLINDER', .5, .15)
         bb.use_deactivation = True; bb.use_start_deactivated = True; bb.angular_damping = .2; bb.linear_damping = .06
         cs.append(o)
     res = []
@@ -214,7 +226,7 @@ def pmat(name, col, metal, rough):
     t.links.new(ramp(t, n, [(.35, (rough * .7,) * 3), (.7, (min(1, rough * 1.7),) * 3)]), b.inputs['Roughness']); return m
 steel = pmat('steel', (.72, .72, .73), 1, .22)
 COLS = C.get('prop_colors', [[.75, .035, .03], [.02, .12, .5], [.85, .42, .015], [.02, .25, .09]])
-cmats = [pmat(f'c{k}', c, C.get('prop_metal', 0.), .3) for k, c in enumerate(COLS)]
+cmats = [pmat(f'c{k}', c, C.get('prop_metal', 0.), C.get('prop_rough', .3)) for k, c in enumerate(COLS)]
 def lathe(prof, seg=48):
     me = bpy.data.meshes.new('l'); v = []; f = []; mi = []
     for (r, z, _) in prof:
@@ -234,6 +246,7 @@ elif PROP == 'barrels':
 cans = []
 for k, bd in enumerate(bodies):
     if PROP == 'blocks': o = box('p', 2 * cr, 2 * cr, ch, .05 * cr); o.data.materials.append(rnd.choice(cmats))
+    elif PROP == 'wall': o = box('p', bd[4], bd[5], bd[6], .04 * bd[6]); o.data.materials.append(rnd.choice(cmats))
     else:
         o = link(bpy.data.objects.new('p', lathe(prof))); c = rnd.choice(cmats)
         o.data.materials.append(steel if PROP == 'cans' else c); o.data.materials.append(steel if (PROP == 'cans' and rnd.random() < C.get('plain', .35)) else c)
