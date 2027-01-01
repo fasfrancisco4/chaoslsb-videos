@@ -14,6 +14,11 @@ SHORT_LBL = ['1 kg', '100 kg', '10⁴ kg', '10⁶ kg', '10⁸ kg']
 BG0, BG1 = (0.06, 0.10, 0.14), (0.10, 0.17, 0.22)
 INK = (0.93, 0.95, 0.92); MINT = (0.37, 0.85, 0.71); AMBER = (0.98, 0.72, 0.30); ROSE = (0.95, 0.45, 0.48)
 BIGCOL = [(0.55, 0.62, 0.95), (0.98, 0.72, 0.30), (0.95, 0.52, 0.40), (0.85, 0.42, 0.62), (0.62, 0.45, 0.88)]
+VAR = int(os.environ.get('CLACKS_VAR', '0'))
+if VAR == 1:   # variant for the 2027-01-01 best-of: deep plum night, coral small block, gold/ice big blocks, D dorian ticks
+    BG0, BG1 = (0.09, 0.05, 0.12), (0.17, 0.09, 0.20)
+    INK = (0.97, 0.93, 0.90); MINT = (1.0, 0.55, 0.45); AMBER = (0.98, 0.82, 0.38); ROSE = (0.55, 0.85, 0.95)
+    BIGCOL = [(0.55, 0.85, 0.95), (0.98, 0.82, 0.38), (0.70, 0.90, 0.55), (0.98, 0.60, 0.75), (0.75, 0.70, 1.00)]
 # ---- timeline ----
 T_HOOK = 6.0; INTRO = 4.0; RES = 3.0
 rounds = []; t = T_HOOK
@@ -158,6 +163,9 @@ if __name__ == '__main__':
     A = Audio(DUR); rng = np.random.default_rng(3)
     TICK_B = bell(2100, 0.12, 0.03, ratio=1.41, idx=1.5); TICK_W = bell(1500, 0.12, 0.03, ratio=1.41, idx=1.5)
     SC = [57, 60, 62, 64, 67, 69, 72, 74, 76, 79]  # A minor pentatonic
+    if VAR == 1:
+        TICK_B = bell(1760, 0.14, 0.035, ratio=2.0, idx=1.1); TICK_W = bell(1320, 0.14, 0.035, ratio=2.0, idx=1.1)
+        SC = [62, 64, 65, 67, 69, 71, 72, 74, 76, 77]  # D dorian
     def event_audio(ets, kinds, t_off, speed=1.0):
         ets = t_off + (ets - ets[0]) / speed + ets[0] * (1 if speed == 1 else 0)
         return ets
