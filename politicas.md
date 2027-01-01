@@ -23,3 +23,27 @@
 
 ### Decisión para Francisco
 - Con los requisitos de 2027 y el canal recién creado, entrar en el YPP antes del 1-feb-2027 (4.000 h o 10 M) es muy improbable; después harán falta 8.000 h o 20 M de visitas engaged. Los vídeos largos son la vía más realista: valorar más de un largo por semana (cambio de frecuencia, decide Francisco).
+
+## 2027-01-01 · revisión de enero
+
+### Cambios encontrados (desde el 1-dic-2026)
+1. **Sin cambios nuevos en las normas oficiales** durante diciembre: la página de monetización (inauthentic/reused content) sigue con su último cambio del 15-jul-2025; la de divulgación de IA y la de cambios del YPP no añaden nada nuevo. — https://support.google.com/youtube/answer/1311392 · https://support.google.com/youtube/answer/14328491 · https://support.google.com/youtube/answer/12843009
+2. **Detalle del YPP de 1-feb-2027 no anotado en diciembre**: requisito de «canal activo» para socios (1.000 h válidas en 365 días, o 1 M de visitas válidas de Shorts en 90 días, o subir 2 largos o 5 Shorts cada 90 días; si no, 90 días de margen). Las solicitudes recibidas hasta el 31-ene-2027 23:59 UTC aún se evalúan con 4.000 h / 10 M. Corrección: Premium Lite reparte el 60 % de los ingresos netos al fondo de creadores. — https://support.google.com/youtube/answer/12843009
+3. **Ola de desmonetizaciones por «contenido no auténtico»** (prensa, 25–26-dic-2026): canales con Shorts de IA/plantilla, incluso con edición humana, pierden el YPP en la revisión; YouTube revisa el canal entero (tema, vídeos recientes y más vistos, títulos, miniaturas, descripciones). Es aplicación de la norma existente, no una norma nueva. — https://thehansindia.com/tech/youtube-demonetises-ai-content-creators-raise-concerns-over-new-rules-1155721 · norma: https://support.google.com/youtube/answer/1311392
+4. **Música 100 % generada por IA excluida de los pagos de suscripción** (dic-2026, fuente secundaria). No afecta: el sonido del canal es síntesis procedural con código, no pistas de IA. — https://www.socialsamosa.com/socialthrowback/social-throwback-2026-youtube-updates-ctv-ads-shopping-creator-monetisation-ai-tools-12933472
+5. Sin cambios: normas de Shorts (duración, formato, música), metadatos, «made for kids», derechos de autor. Nuevo opcional: miniaturas dinámicas (hasta 3 por vídeo) en largos.
+
+### Comparación con las tareas
+- Las tareas ya no se llaman como dice el prompt de esta revisión: ahora son «Chaos Lab: 1 Short de dominó (mar, jue, sáb, dom)» y «Chaos Lab: vídeo largo (lun y mié relajante, vie recopilatorio)», más «subida de la cola (09:02)».
+- Las propuestas de diciembre ya están aplicadas: ambas exigen cambiar el diseño de sonido en cada vídeo y no repetir escenas/destinos; el largo se publica siempre público; el recopilatorio re-renderiza (no reutiliza) los experimentos.
+- Shorts de dominós de aspecto realista (Blender, no IA generativa): la norma de divulgación cubre escenas realistas hechas con IA; al ser escenas imposibles no es obligatorio, pero las ejecuciones ya añaden «3D computer simulation (CGI), not real footage.» en la descripción, lo que protege ante etiquetas automáticas.
+
+### Ajustes
+- Ninguno en las tareas: no hay norma nueva o cambiada que lo exija.
+
+### Vídeos ya publicados
+- Ninguno incumple claramente. Riesgo a vigilar: desde el 27-dic el canal publica un solo formato de Shorts (dominós ×1,5) con títulos de fórmula parecida; en una revisión de canal entero eso puede leerse como «plantilla».
+
+### Decisiones para Francisco
+- Variedad de formatos: el plan de solo dominós maximiza visitas, pero aumenta el riesgo de «contenido no auténtico» cuando se solicite el YPP. Valorar volver a mezclar algún formato distinto (p. ej. 1 de cada 4 Shorts) antes de solicitar.
+- La tarea de análisis semanal sigue citando «1 Short cada 4 horas (auto)» y la revisión mensual cita nombres antiguos: conviene actualizar esos nombres.
